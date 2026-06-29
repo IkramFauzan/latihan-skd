@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan SKD — TKP · TIU · TWK</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a1a2e;--ink-soft:#4a4a6a;--ink-muted:#8888a8;
+  --page:#f5f4f0;--surface:#ffffff;--surface-2:#f0eff9;
+  --accent:#4f46e5;--accent-soft:#ede9fe;--accent-text:#3730a3;
+  --tkp:#059669;--tkp-soft:#d1fae5;--tkp-text:#065f46;
+  --tiu:#d97706;--tiu-soft:#fef3c7;--tiu-text:#92400e;
+  --twk:#dc2626;--twk-soft:#fee2e2;--twk-text:#991b1b;
+  --success:#059669;--success-soft:#d1fae5;
+  --danger:#dc2626;--danger-soft:#fee2e2;
+  --gold:#b45309;--gold-soft:#fef3c7;
+  --border:#e4e3f0;--radius:10px;
+  --shadow:0 1px 3px rgba(26,26,46,0.07),0 4px 16px rgba(26,26,46,0.05);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--page);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.6;}
+.header{background:var(--ink);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;height:56px;}
+.header-brand{font-family:'Instrument Serif',serif;font-size:20px;color:#fff;letter-spacing:-0.01em;cursor:pointer;}
+.header-brand span{color:#a5b4fc;font-style:italic;}
+.header-info{font-size:13px;color:#a5b4fc;display:flex;align-items:center;gap:14px;}
+.header-link{color:#c7d2fe;font-size:13px;font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;display:flex;align-items:center;gap:4px;padding:0;}
+.header-link:hover{color:#fff;}
+.layout{max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+.hero{text-align:center;padding:2.5rem 0 2rem;}
+.hero-eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:10px;}
+.hero-title{font-family:'Instrument Serif',serif;font-size:clamp(32px,6vw,52px);color:var(--ink);line-height:1.1;margin-bottom:12px;}
+.hero-title em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:15px;color:var(--ink-soft);max-width:520px;margin:0 auto 2rem;}
+.name-row{max-width:380px;margin:0 auto 1.75rem;}
+.name-label{font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;display:block;text-align:left;padding-left:2px;}
+.name-input{width:100%;padding:12px 16px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink);transition:border-color .15s;}
+.name-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:1.5rem;}
+.mode-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.25rem;cursor:pointer;transition:all .18s;text-align:left;}
+.mode-card:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);transform:translateY(-1px);}
+.mode-card.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft);}
+.mode-icon{font-size:24px;margin-bottom:8px;display:block;}
+.mode-name{font-weight:700;font-size:15px;margin-bottom:2px;}
+.mode-desc{font-size:12px;color:var(--ink-muted);}
+.mode-count{font-size:11px;font-weight:600;margin-top:8px;padding:3px 8px;border-radius:100px;display:inline-block;}
+.start-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;}
+.btn-start{background:var(--accent);color:#fff;border:none;padding:12px 32px;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;}
+.btn-start:hover{background:#3730a3;transform:translateY(-1px);}
+.btn-start:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--border);padding:12px 28px;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;}
+.btn-ghost:hover{border-color:var(--ink-soft);background:var(--surface-2);}
+.quiz-wrap{display:none;}
+.progress-bar-wrap{margin-bottom:1.75rem;}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.progress-label{font-size:13px;font-weight:600;color:var(--ink-soft);}
+.progress-stats{font-size:13px;color:var(--ink-muted);}
+.progress-track{background:var(--border);border-radius:100px;height:6px;overflow:hidden;}
+.progress-fill{background:linear-gradient(90deg,var(--accent),#818cf8);height:100%;border-radius:100px;transition:width .4s ease;}
+.cat-tabs{display:flex;gap:8px;margin-bottom:1.5rem;}
+.cat-tab{padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;border:1.5px solid transparent;}
+.cat-tab.tkp{background:var(--tkp-soft);color:var(--tkp-text);border-color:var(--tkp);}
+.cat-tab.tiu{background:var(--tiu-soft);color:var(--tiu-text);border-color:var(--tiu);}
+.cat-tab.twk{background:var(--twk-soft);color:var(--twk-text);border-color:var(--twk);}
+.sub-tag{font-size:12px;color:var(--ink-muted);margin-left:auto;background:var(--surface-2);padding:4px 12px;border-radius:100px;}
+.question-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;box-shadow:var(--shadow);margin-bottom:1rem;}
+.q-number{font-size:12px;color:var(--ink-muted);font-weight:600;margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase;}
+.q-text{font-size:16px;line-height:1.65;color:var(--ink);font-weight:500;margin-bottom:1.25rem;}
+.options{display:flex;flex-direction:column;gap:10px;}
+.opt-btn{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--page);cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);text-align:left;transition:all .15s;width:100%;line-height:1.5;}
+.opt-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);}
+.opt-btn:disabled{cursor:default;}
+.opt-btn.correct{border-color:var(--success);background:var(--success-soft);color:var(--tkp-text);}
+.opt-btn.wrong{border-color:var(--danger);background:var(--danger-soft);color:var(--twk-text);}
+.opt-letter{min-width:26px;height:26px;border-radius:6px;background:var(--border);color:var(--ink-soft);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.opt-btn.correct .opt-letter{background:var(--success);color:#fff;}
+.opt-btn.wrong .opt-letter{background:var(--danger);color:#fff;}
+.nav-row{display:flex;gap:10px;align-items:center;margin-top:1.25rem;}
+.btn-nav{padding:10px 20px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;}
+.btn-nav:hover:not(:disabled){border-color:var(--ink-soft);background:var(--page);}
+.btn-nav:disabled{opacity:.35;cursor:default;}
+.btn-nav.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-nav.primary:hover:not(:disabled){background:#3730a3;border-color:#3730a3;}
+.nav-spacer{flex:1;}
+.q-counter{font-size:13px;color:var(--ink-muted);}
+.dot-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.5rem;}
+.dot{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);font-size:11px;font-weight:600;color:var(--ink-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;}
+.dot:hover{border-color:var(--accent);}
+.dot.answered{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text);}
+.dot.current{background:var(--accent);border-color:var(--accent);color:#fff;}
+.results-wrap{display:none;}
+.results-hero{text-align:center;padding:2rem 0 2.5rem;}
+.results-score{font-family:'Instrument Serif',serif;font-size:80px;color:var(--accent);line-height:1;}
+.results-out{font-size:16px;color:var(--ink-muted);margin:6px 0 16px;}
+.results-msg{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:2rem;}
+.score-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.5rem 0 2.5rem;}
+.score-cell{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;}
+.score-cell-val{font-size:28px;font-weight:700;}
+.score-cell-label{font-size:12px;color:var(--ink-muted);margin-top:2px;}
+.score-cell.tkp .score-cell-val{color:var(--tkp);}
+.score-cell.tiu .score-cell-val{color:var(--tiu);}
+.score-cell.twk .score-cell-val{color:var(--twk);}
+.diff-section-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);text-align:center;margin-bottom:10px;}
+.diff-row{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap;}
+.diff-pill{padding:8px 18px;border-radius:100px;font-size:13px;font-weight:700;border:1.5px solid var(--border);background:var(--surface);color:var(--ink-soft);cursor:pointer;transition:all .15s;font-family:inherit;}
+.diff-pill:hover{border-color:var(--ink-soft);}
+.diff-pill.active{color:#fff;}
+.diff-pill.active[data-diff="all"]{background:var(--accent);border-color:var(--accent);}
+.diff-pill.active[data-diff="amatir"]{background:var(--tkp);border-color:var(--tkp);}
+.diff-pill.active[data-diff="menengah"]{background:var(--tiu);border-color:var(--tiu);}
+.diff-pill.active[data-diff="hard"]{background:var(--twk);border-color:var(--twk);}
+.diff-count{font-size:13px;color:var(--ink-muted);text-align:center;margin-bottom:1.75rem;}
+.diff-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;white-space:nowrap;flex-shrink:0;}
+.diff-badge.all{background:var(--accent-soft);color:var(--accent-text);}
+.diff-badge.amatir{background:var(--tkp-soft);color:var(--tkp-text);}
+.diff-badge.menengah{background:var(--tiu-soft);color:var(--tiu-text);}
+.diff-badge.hard{background:var(--twk-soft);color:var(--twk-text);}
+.pg-box{background:var(--ink);color:#fff;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;}
+.pg-item-val{font-size:22px;font-weight:700;color:#a5b4fc;}
+.pg-item-label{font-size:11px;color:#818cf8;margin-top:2px;}
+.pg-item-sub{font-size:10px;color:#6366f1;}
+.review-title{font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:1.25rem;color:var(--ink);}
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:14px;box-shadow:var(--shadow);}
+.review-header{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+.review-num{font-size:12px;color:var(--ink-muted);font-weight:600;}
+.badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;}
+.badge.tkp{background:var(--tkp-soft);color:var(--tkp-text);}
+.badge.tiu{background:var(--tiu-soft);color:var(--tiu-text);}
+.badge.twk{background:var(--twk-soft);color:var(--twk-text);}
+.badge.correct-badge{background:var(--success-soft);color:var(--tkp-text);}
+.badge.wrong-badge{background:var(--danger-soft);color:var(--twk-text);}
+.review-q{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:1rem;line-height:1.55;}
+.review-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:1rem;}
+.review-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:8px;font-size:13px;border:1px solid transparent;}
+.review-opt.correct{background:var(--success-soft);border-color:var(--success);color:var(--tkp-text);}
+.review-opt.wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--twk-text);}
+.review-opt.neutral{background:var(--page);color:var(--ink-soft);border-color:var(--border);}
+.review-opt-letter{font-weight:700;min-width:18px;}
+.review-exp{background:#fffbeb;border-left:3px solid var(--tiu);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--ink-soft);line-height:1.6;}
+.btn-restart{background:var(--accent);color:#fff;border:none;padding:12px 28px;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;display:inline-flex;align-items:center;gap:8px;}
+.btn-restart:hover{background:#3730a3;}
+.results-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+.tips-bar{background:var(--surface-2);border-radius:12px;padding:1rem 1.25rem;margin-top:1.25rem;font-size:13px;color:var(--ink-soft);line-height:1.6;}
+.lb-wrap{display:none;}
+.lb-tabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.lb-tab{padding:8px 18px;border-radius:100px;font-size:13px;font-weight:700;border:1.5px solid var(--border);background:var(--surface);color:var(--ink-soft);cursor:pointer;transition:all .15s;font-family:inherit;}
+.lb-tab:hover{border-color:var(--accent);}
+.lb-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lb-you-card{background:var(--ink);color:#fff;border-radius:14px;padding:1.1rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.lb-you-label{font-size:11px;color:#a5b4fc;margin-bottom:2px;}
+.lb-you-val{font-family:'Instrument Serif',serif;font-size:28px;}
+.lb-list{display:flex;flex-direction:column;gap:8px;}
+.lb-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:11px 16px;}
+.lb-row.you{border-color:var(--accent);background:var(--accent-soft);}
+.lb-row.top1{border-color:var(--gold);background:var(--gold-soft);}
+.lb-rank{min-width:30px;height:30px;border-radius:8px;background:var(--page);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--ink-soft);flex-shrink:0;}
+.lb-rank.medal{font-size:17px;background:none;}
+.lb-name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lb-name-you-tag{font-size:10px;font-weight:700;color:var(--accent-text);background:var(--surface);padding:2px 6px;border-radius:100px;margin-left:6px;}
+.lb-meta{font-size:11px;color:var(--ink-muted);min-width:88px;text-align:right;flex-shrink:0;}
+.lb-score{font-weight:700;font-size:15px;color:var(--accent);min-width:50px;text-align:right;flex-shrink:0;}
+.lb-empty{text-align:center;padding:3rem 1rem;color:var(--ink-muted);font-size:14px;}
+.lb-loading{text-align:center;padding:2.5rem;color:var(--ink-muted);font-size:14px;}
+.res-rank-note{font-size:14px;color:var(--ink-soft);margin-top:-10px;margin-bottom:6px;}
+@media(max-width:600px){.header{padding:0 1rem;}.layout{padding:1.5rem 1rem 3rem;}.mode-grid{grid-template-columns:1fr 1fr;}.hero-title{font-size:32px;}.lb-meta{display:none;}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-brand" onclick="backHome()">SKD<span>latihan</span></div>
+  <div class="header-info">
+    <span id="headerInfo">TKP · TIU · TWK</span>
+    <button class="header-link" onclick="openLeaderboard('all')">🏆 Peringkat</button>
+  </div>
+</header>
+
+<div class="layout" id="homeScreen">
+  <div class="hero">
+    <p class="hero-eyebrow">Persiapan Seleksi Kompetensi Dasar</p>
+    <h1 class="hero-title">Latihan Soal <em>SKD</em><br>Non-PNS</h1>
+    <p class="hero-sub">240 soal lengkap dengan pembahasan. Pilih kategori & tingkat kesulitan, kerjakan, lalu lihat jawaban dan penjelasan di akhir.</p>
+  </div>
+  <div class="name-row">
+    <label class="name-label" for="nameInput">Nama kamu (tampil di leaderboard global)</label>
+    <input type="text" id="nameInput" class="name-input" placeholder="Masukkan nama atau nickname..." maxlength="24">
+  </div>
+  <div class="mode-grid" id="modeGrid">
+    <div class="mode-card" data-mode="all" onclick="selectMode(this)">
+      <span class="mode-icon">📚</span>
+      <div class="mode-name">Semua</div>
+      <div class="mode-desc">Latihan lengkap TKP + TIU + TWK</div>
+      <span class="mode-count" style="background:#ede9fe;color:#3730a3;">240 soal</span>
+    </div>
+    <div class="mode-card" data-mode="tkp" onclick="selectMode(this)">
+      <span class="mode-icon">🤝</span>
+      <div class="mode-name">TKP</div>
+      <div class="mode-desc">Tes Karakteristik Pribadi</div>
+      <span class="mode-count" style="background:var(--tkp-soft);color:var(--tkp-text);">81 soal</span>
+    </div>
+    <div class="mode-card" data-mode="tiu" onclick="selectMode(this)">
+      <span class="mode-icon">🧠</span>
+      <div class="mode-name">TIU</div>
+      <div class="mode-desc">Tes Inteligensia Umum</div>
+      <span class="mode-count" style="background:var(--tiu-soft);color:var(--tiu-text);">81 soal</span>
+    </div>
+    <div class="mode-card" data-mode="twk" onclick="selectMode(this)">
+      <span class="mode-icon">🇮🇩</span>
+      <div class="mode-name">TWK</div>
+      <div class="mode-desc">Tes Wawasan Kebangsaan</div>
+      <span class="mode-count" style="background:var(--twk-soft);color:var(--twk-text);">78 soal</span>
+    </div>
+  </div>
+  <div class="diff-section-label">Tingkat Kesulitan</div>
+  <div class="diff-row" id="diffRow">
+    <button class="diff-pill active" data-diff="all" onclick="selectDiff(this)">Semua Tingkat</button>
+    <button class="diff-pill" data-diff="amatir" onclick="selectDiff(this)">🟢 Amatir (80)</button>
+    <button class="diff-pill" data-diff="menengah" onclick="selectDiff(this)">🟡 Menengah (80)</button>
+    <button class="diff-pill" data-diff="hard" onclick="selectDiff(this)">🔴 Hard (80)</button>
+  </div>
+  <div class="diff-count" id="diffCount">Pilih kategori untuk melihat jumlah soal yang tersedia.</div>
+  <div class="start-row">
+    <button class="btn-start" id="btnStart" onclick="startQuiz()" disabled>Pilih kategori dulu</button>
+    <button class="btn-ghost" onclick="openLeaderboard('all')">🏆 Lihat Leaderboard</button>
+  </div>
+  <div class="tips-bar" style="margin-top:2rem"><strong>Passing grade SKD:</strong> TWK min. 65 · TIU min. 80 · TKP min. 166 · <strong>Total min. 311</strong> dari skor maksimal 550. Leaderboard tersimpan secara global via JSONBin.io.</div>
+</div>
+
+<div class="layout quiz-wrap" id="quizScreen">
+  <div class="progress-bar-wrap">
+    <div class="progress-meta">
+      <span class="progress-label" id="progLabel">Soal 1</span>
+      <span class="progress-stats" id="progStats">0 dijawab</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;">
+    <div class="cat-tab" id="catTab">TKP</div>
+    <span class="diff-badge" id="diffBadgeQuiz"></span>
+    <div class="sub-tag" id="subTag">—</div>
+  </div>
+  <div class="question-card">
+    <div class="q-number" id="qNumber">Soal 1</div>
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="optionsArea"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-nav" id="btnPrev" onclick="prevQ()">← Sebelumnya</button>
+    <span class="nav-spacer"></span>
+    <span class="q-counter" id="qCounter">1 / 80</span>
+    <span class="nav-spacer"></span>
+    <button class="btn-nav primary" id="btnNext" onclick="nextQ()">Selanjutnya →</button>
+  </div>
+  <div class="dot-nav" id="dotNav"></div>
+</div>
+
+<div class="layout results-wrap" id="resultsScreen">
+  <div class="results-hero">
+    <div class="results-score" id="resPct">--</div>
+    <div class="results-out" id="resOut">dari -- soal</div>
+    <div class="results-msg" id="resMsg"></div>
+    <div class="res-rank-note" id="resRankNote"></div>
+  </div>
+  <div class="score-breakdown" id="scoreBreakdown"></div>
+  <div class="pg-box">
+    <div><div class="pg-item-val">65</div><div class="pg-item-label">TWK min.</div><div class="pg-item-sub">maks. 150</div></div>
+    <div><div class="pg-item-val">80</div><div class="pg-item-label">TIU min.</div><div class="pg-item-sub">maks. 175</div></div>
+    <div><div class="pg-item-val">166</div><div class="pg-item-label">TKP min.</div><div class="pg-item-sub">maks. 225</div></div>
+  </div>
+  <div class="results-actions">
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Ulangi Latihan</button>
+    <button class="btn-restart" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--border);" onclick="openLeaderboard(mode)">🏆 Lihat Leaderboard</button>
+    <button class="btn-restart" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--border);" onclick="backHome()">🏠 Ganti Kategori</button>
+  </div>
+  <div class="review-title">Pembahasan Lengkap</div>
+  <div id="reviewArea"></div>
+</div>
+
+<div class="layout lb-wrap" id="leaderboardScreen">
+  <div class="hero" style="padding:1.5rem 0 1.5rem;">
+    <p class="hero-eyebrow">Papan Peringkat Global</p>
+    <h1 class="hero-title" style="font-size:38px;">🏆 Leaderboard <em>SKD</em></h1>
+    <p class="hero-sub">Skor diurutkan dari persentase jawaban benar tertinggi. Semua pemain melihat leaderboard yang sama.</p>
+  </div>
+  <div class="diff-section-label">Kategori</div>
+  <div class="lb-tabs" id="lbTabs"></div>
+  <div id="lbYouCard"></div>
+  <div id="lbListArea"><div class="lb-loading">Memuat leaderboard...</div></div>
+  <div class="results-actions" style="margin-top:2rem;">
+    <button class="btn-restart" onclick="backHome()">🏠 Kembali ke Beranda</button>
+  </div>
+</div>
+
+<script>
+// ===================== JSONBin.io CONFIG =====================
+const JSONBIN_BIN_ID = '6a41ed2af5f4af5e293f8504';
+const JSONBIN_ACCESS_KEY = '$2a$10$AF/zX5pGr2IKnL6X0itv3etBHaIfArDiNxDVpK92TItQ9dIe6Aibi';
+const JSONBIN_MASTER_KEY = '$2a$10$QYT1xTkvTVaIaoCsVM9pZuQBafoabIpVNWLAhdrHGnm32hR3urLx.';
+const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+const LB_CAP = 300;
+
+// ===================== 240 SOAL =====================
+const QUESTIONS = [
+// ===================== TKP AMATIR (27 soal) =====================
+{cat:'tkp',diff:'amatir',type:'Pelayanan Publik',q:'Seorang warga datang mengeluh pelayanan yang lambat di kantor Anda. Tindakan terbaik Anda?',opts:['Meminta warga bersabar tanpa penjelasan','Menjelaskan penyebab keterlambatan dan perkiraan waktu selesai dengan sopan','Mengabaikan keluhan karena bukan tanggung jawab Anda','Menyalahkan sistem dan rekan kerja lain'],answer:1,exp:'Pelayanan prima mengharuskan petugas responsif dan berempati. Menjelaskan situasi dengan sopan menghormati hak warga mendapat informasi yang jelas.'},
+{cat:'tkp',diff:'amatir',type:'Integritas',q:'Atasan meminta Anda memalsukan data laporan agar target instansi terlihat tercapai. Respons terbaik Anda?',opts:['Menuruti karena atasan selalu benar','Menolak dengan sopan dan menjelaskan risiko etis serta hukumnya','Berpura-pura tidak mendengar','Langsung melaporkan ke media tanpa klarifikasi'],answer:1,exp:'Integritas adalah nilai utama ASN. Menolak perintah yang bertentangan dengan etika secara sopan adalah sikap tepat.'},
+{cat:'tkp',diff:'amatir',type:'Kerja Sama Tim',q:'Rekan tim Anda sering tidak menyelesaikan tugas tepat waktu dan menghambat progres tim. Langkah terbaik?',opts:['Mengerjakan semua tugasnya sendiri','Mengomunikasikan masalah ini langsung dan mencari solusi bersama','Langsung melaporkan ke atasan tanpa bicara dulu','Membiarkan saja karena bukan urusan Anda'],answer:1,exp:'Komunikasi langsung dan konstruktif adalah fondasi kerja tim. Berbicara terlebih dahulu dengan rekan menunjukkan kedewasaan profesional.'},
+{cat:'tkp',diff:'amatir',type:'Orientasi pada Hasil',q:'Anda menerima tugas deadline ketat namun kurang memahami prosedurnya. Apa yang Anda lakukan?',opts:['Menunda pengerjaan sampai paham sendiri','Bertanya kepada yang lebih kompeten agar selesai tepat waktu','Mengerjakan sesuai pemahaman sendiri meski tidak yakin','Meminta orang lain mengerjakan atas nama Anda'],answer:1,exp:'Proaktif bertanya adalah tanda kecerdasan. Orientasi pada hasil berarti memastikan output berkualitas dan tepat waktu.'},
+{cat:'tkp',diff:'amatir',type:'Pengendalian Diri',q:'Seorang warga marah-marah dengan nada kasar karena tidak puas keputusan instansi. Respons Anda?',opts:['Membalas dengan nada yang sama','Tetap tenang, mendengarkan, lalu menjelaskan prosedur dengan sabar','Meninggalkan meja karena tidak mau diperlakukan kasar','Memanggil satpam untuk mengusir warga'],answer:1,exp:'Pengendalian diri krusial dalam pelayanan publik. Bersikap tenang saat menghadapi warga yang marah menunjukkan profesionalisme.'},
+{cat:'tkp',diff:'amatir',type:'Semangat Berprestasi',q:'Anda menyelesaikan tugas rutin lebih cepat dari biasanya. Apa yang dilakukan dengan sisa waktu?',opts:['Bersantai karena tugas sudah selesai','Mencari tugas atau proyek tambahan yang bisa membantu tim','Mengobrol tentang hal di luar pekerjaan','Pulang lebih awal'],answer:1,exp:'Semangat berprestasi berarti tidak puas dengan standar minimum. Memanfaatkan waktu luang untuk nilai tambah mencerminkan etos kerja tinggi.'},
+{cat:'tkp',diff:'amatir',type:'Adaptasi',q:'Instansi baru menerapkan sistem digitalisasi yang mengubah cara kerja secara signifikan. Respons Anda?',opts:['Menolak karena sudah nyaman dengan sistem lama','Mengikuti pelatihan, belajar aktif, dan membantu rekan yang kesulitan','Menggunakan sistem baru hanya jika diwajibkan','Menunggu rekan lain terbiasa dulu baru ikut'],answer:1,exp:'Adaptasi adalah kompetensi vital di era modern. Tidak hanya menerima perubahan tetapi membantu orang lain beradaptasi menunjukkan kepemimpinan inklusif.'},
+{cat:'tkp',diff:'amatir',type:'Sosial Budaya',q:'Anda bertugas di daerah dengan budaya berbeda dari daerah asal. Bagaimana sikap Anda?',opts:['Mempertahankan kebiasaan dari daerah asal','Mempelajari dan menghormati budaya setempat sambil menjaga jati diri','Menghindari interaksi dengan masyarakat lokal','Menganggap budaya setempat lebih rendah'],answer:1,exp:'ASN harus mampu bekerja dalam keberagaman. Menghormati budaya lokal sambil menjaga jati diri mencerminkan Bhinneka Tunggal Ika.'},
+{cat:'tkp',diff:'amatir',type:'Pengembangan Diri',q:'Atasan menawarkan pelatihan yang tidak wajib namun relevan dengan bidang kerja Anda. Sikap Anda?',opts:['Menolak karena tidak wajib dan membuang waktu','Mengikuti pelatihan dengan antusias karena meningkatkan kompetensi','Menunggu atasan memaksa dulu baru mengikuti','Mengikuti hanya jika ada tunjangan tambahan'],answer:1,exp:'Pengembangan diri adalah investasi jangka panjang. Mengikuti pelatihan relevan dengan antusias menunjukkan komitmen terhadap pertumbuhan profesional.'},
+{cat:'tkp',diff:'amatir',type:'Tanggung Jawab',q:'Anda menyadari ada kesalahan pada laporan yang sudah diserahkan ke atasan. Apa yang dilakukan?',opts:['Diam saja dan berharap tidak ada yang menyadari','Segera melaporkan kesalahan kepada atasan dan menawarkan perbaikan','Menunggu atasan yang menemukan sendiri','Menyalahkan kondisi yang menyebabkan kesalahan tersebut'],answer:1,exp:'Tanggung jawab berarti memiliki keberanian mengakui kesalahan dan proaktif mencari solusi. Ini membangun kepercayaan atasan.'},
+{cat:'tkp',diff:'amatir',type:'Orientasi Pelayanan',q:'Warga meminta informasi yang sebenarnya bukan domain Anda. Apa yang Anda lakukan?',opts:['Menolak karena di luar tanggung jawab Anda','Memberikan arahan ke unit yang tepat dan memastikan warga terlayani','Memberikan informasi seadanya meski tidak yakin kebenarannya','Meminta warga mencari sendiri lewat internet'],answer:1,exp:'Orientasi pelayanan berarti memastikan warga mendapat solusi, bukan sekadar memenuhi kewajiban administratif sendiri.'},
+{cat:'tkp',diff:'amatir',type:'Disiplin',q:'Rekan Anda sering datang terlambat namun tidak mendapat teguran dari atasan. Sikap Anda?',opts:['Ikut datang terlambat karena toh tidak ada sanksi','Tetap disiplin datang tepat waktu dan tidak terpengaruh perilaku rekan','Melaporkan rekan tersebut kepada atasan setiap hari','Mengisolasi rekan tersebut agar merasa tidak nyaman'],answer:1,exp:'Disiplin bersumber dari nilai internal, bukan hanya karena pengawasan. Menjaga kedisiplinan diri sendiri terlepas dari perilaku orang lain mencerminkan profesionalisme sejati.'},
+{cat:'tkp',diff:'amatir',type:'Empati',q:'Seorang warga terlihat kebingungan dan frustrasi saat mengisi formulir yang rumit. Apa yang Anda lakukan?',opts:['Membiarkan karena itu sudah prosedur standar','Mendekati dan menawarkan bantuan mengisi formulir','Menyuruh warga membaca petunjuk yang tersedia','Menyarankan warga untuk datang lagi lain kali'],answer:1,exp:'Empati dalam pelayanan berarti peka terhadap kesulitan warga dan proaktif memberikan bantuan.'},
+{cat:'tkp',diff:'amatir',type:'Kejujuran',q:'Anda menemukan dompet berisi uang dan identitas di area kantor. Tindakan Anda?',opts:['Menyimpannya sebagai temuan','Mengembalikan kepada pemilik sesuai identitas yang ada','Menyerahkan ke atasan tanpa mencari pemilik','Membiarkannya di tempat'],answer:1,exp:'Kejujuran adalah nilai fundamental ASN. Mengembalikan langsung kepada pemilik menunjukkan integritas dan kepedulian.'},
+{cat:'tkp',diff:'amatir',type:'Profesionalisme',q:'Anda melihat rekan kerja menggunakan fasilitas kantor untuk keperluan pribadi. Sikap Anda?',opts:['Melaporkan langsung ke atasan','Mengingatkan rekan secara pribadi tentang aturan yang berlaku','Ikut menggunakan karena semua orang melakukannya','Membiarkannya karena bukan urusan Anda'],answer:1,exp:'Mengingatkan secara pribadi adalah pendekatan yang profesional dan menjaga hubungan baik antar rekan.'},
+{cat:'tkp',diff:'amatir',type:'Komitmen Kerja',q:'Anda diminta lembur untuk menyelesaikan pekerjaan penting. Sikap Anda?',opts:['Menolak karena sudah waktunya pulang','Menerima dengan senang hati karena tanggung jawab terhadap pekerjaan','Menerima dengan syarat dibayar lembur','Pura-pura sakit agar tidak ikut lembur'],answer:1,exp:'Komitmen terhadap pekerjaan berarti bersedia memberikan waktu ekstra ketika situasi membutuhkan, tanpa pamrih.'},
+{cat:'tkp',diff:'amatir',type:'Inisiatif',q:'Ruang tunggu kantor terlihat kotor dan tidak nyaman. Tindakan Anda?',opts:['Menunggu petugas kebersihan membersihkannya','Membersihkan sendiri atau melaporkan ke bagian terkait','Membiarkannya karena bukan tugas Anda','Mengeluh kepada rekan tentang kondisi ruangan'],answer:1,exp:'Inisiatif berarti bertindak tanpa harus diperintah. Menjaga kebersihan lingkungan kerja adalah tanggung jawab bersama.'},
+{cat:'tkp',diff:'amatir',type:'Kerja Sama',q:'Tim Anda kekurangan personel untuk menyelesaikan proyek. Sikap Anda?',opts:['Mengerjakan hanya bagian Anda saja','Membantu bagian lain setelah menyelesaikan tugas sendiri','Mengeluh kepada atasan tentang kekurangan personel','Meminta proyek ditunda'],answer:1,exp:'Kerja sama tim berarti saling membantu. Membantu bagian lain setelah tugas sendiri selesai menunjukkan solidaritas tim.'},
+{cat:'tkp',diff:'amatir',type:'Pelayanan',q:'Seorang warga meminta formulir yang sudah habis stoknya. Apa yang dilakukan?',opts:['Menyuruh warga kembali lain hari','Mencarikan solusi alternatif seperti fotokopi atau formulir digital','Menyalahkan bagian pengadaan','Mengabaikan permintaan warga'],answer:1,exp:'Pelayanan yang baik selalu mencari solusi alternatif, bukan sekadar menyampaikan kendala.'},
+{cat:'tkp',diff:'amatir',type:'Integritas',q:'Anda menemukan kesalahan penghitungan yang menguntungkan instansi. Tindakan Anda?',opts:['Menyembunyikannya karena menguntungkan instansi','Melaporkan kesalahan tersebut untuk dikoreksi','Membiarkannya sampai ada yang menemukan','Memanfaatkannya untuk keuntungan pribadi'],answer:1,exp:'Integritas berarti jujur dalam segala situasi, bahkan ketika kebenaran tidak menguntungkan.'},
+{cat:'tkp',diff:'amatir',type:'Tanggung Jawab Sosial',q:'Lingkungan sekitar kantor terkena bencana banjir. Sikap Anda sebagai ASN?',opts:['Tetap bekerja seperti biasa','Berinisiatif membantu warga terdampak sesuai kemampuan','Menunggu perintah atasan','Menghindari lingkungan yang terkena banjir'],answer:1,exp:'ASN memiliki tanggung jawab sosial. Berinisiatif membantu warga menunjukkan kepedulian dan pengabdian kepada masyarakat.'},
+{cat:'tkp',diff:'amatir',type:'Komunikasi',q:'Anda harus menyampaikan informasi teknis kepada warga awam. Cara terbaik?',opts:['Menggunakan istilah teknis agar terkesan profesional','Menggunakan bahasa sederhana yang mudah dipahami','Memberikan informasi seadanya tanpa penjelasan','Menyarankan warga membaca peraturan sendiri'],answer:1,exp:'Komunikasi efektif menggunakan bahasa yang sesuai dengan audiens. Bahasa sederhana membantu warga memahami informasi.'},
+{cat:'tkp',diff:'amatir',type:'Etos Kerja',q:'Pekerjaan Anda selesai lebih awal dari jadwal. Apa yang dilakukan?',opts:['Beristirahat sampai jam kerja selesai','Menawarkan bantuan kepada rekan yang masih bekerja','Pulang lebih awal','Mengerjakan urusan pribadi di kantor'],answer:1,exp:'Etos kerja tinggi ditunjukkan dengan memanfaatkan waktu produktif untuk membantu rekan atau meningkatkan hasil kerja.'},
+{cat:'tkp',diff:'amatir',type:'Kepedulian',q:'Rekan kerja Anda terlihat sedang stres dan kesulitan. Tindakan Anda?',opts:['Mengabaikannya karena itu masalah pribadi','Menawarkan bantuan atau sekadar mendengarkan','Menggunjingkannya dengan rekan lain','Melaporkan ke atasan'],answer:1,exp:'Kepedulian terhadap rekan kerja menciptakan lingkungan kerja yang sehat dan suportif.'},
+{cat:'tkp',diff:'amatir',type:'Pelayanan Inklusif',q:'Seorang warga difabel datang ke kantor dan kesulitan mengakses pelayanan. Sikap Anda?',opts:['Melayani seperti biasa tanpa bantuan khusus','Membantu dan memastikan warga mendapat akses yang layak','Menyarankan warga didampingi keluarganya','Mengabaikan karena fasilitas kantor terbatas'],answer:1,exp:'Pelayanan inklusif berarti memastikan semua warga, termasuk difabel, mendapat akses yang setara.'},
+{cat:'tkp',diff:'amatir',type:'Tanggung Jawab Pribadi',q:'Anda terlambat masuk kerja karena masalah pribadi. Sikap Anda?',opts:['Membuat alasan palsu','Jujur mengakui keterlambatan dan berkomitmen memperbaikinya','Berharap atasan tidak mengetahui','Menyalahkan kemacetan'],answer:1,exp:'Kejujuran dan tanggung jawab pribadi adalah cerminan karakter profesional seorang ASN.'},
+{cat:'tkp',diff:'amatir',type:'Pelayanan Publik',q:'Antrian di loket Anda sangat panjang. Tindakan terbaik?',opts:['Melayani dengan kecepatan normal','Mempercepat pelayanan tanpa mengurangi kualitas dan meminta bantuan jika perlu','Menyarankan warga datang lain hari','Mengabaikan antrian panjang'],answer:1,exp:'Pelayanan yang efisien dan berkualitas adalah kunci pelayanan publik yang baik.'},
+
+// ===================== TKP MENENGAH (27 soal) =====================
+{cat:'tkp',diff:'menengah',type:'Komitmen terhadap Organisasi',q:'Anda menemukan kebijakan instansi yang kurang efisien dan menghambat kinerja. Sikap Anda?',opts:['Diam saja dan terus ikuti kebijakan','Mengusulkan perbaikan melalui jalur resmi dengan data dan argumen terstruktur','Mengabaikan kebijakan dan bekerja dengan cara sendiri','Mengeluh kepada rekan tanpa tindakan apapun'],answer:1,exp:'Komitmen pada organisasi bukan berarti buta terhadap kekurangan. Mengusulkan perbaikan secara formal menunjukkan rasa memiliki.'},
+{cat:'tkp',diff:'menengah',type:'Inovasi',q:'Anda melihat cara baru lebih efisien untuk administrasi namun cara lama sudah menjadi kebiasaan. Apa yang dilakukan?',opts:['Membiarkan saja karena perubahan pasti menimbulkan masalah','Mendokumentasikan ide, mengujinya, lalu mempresentasikan ke atasan','Langsung menerapkan cara baru tanpa sepengetahuan siapapun','Hanya membicarakan kepada rekan tanpa tindak lanjut'],answer:1,exp:'Inovasi yang baik didasari data dan jalur yang benar. Mendokumentasikan dan menguji ide sebelum presentasi menunjukkan pendekatan matang.'},
+{cat:'tkp',diff:'menengah',type:'Loyalitas',q:'Instansi lain menawarkan posisi lebih tinggi dengan gaji lebih besar. Sikap Anda?',opts:['Langsung melamar tanpa pertimbangan','Menimbang dengan matang, menyelesaikan tanggung jawab, baru memutuskan','Membicarakan tawaran itu agar rekan lain ikut pindah','Menolak total karena loyalitas berarti tidak boleh pindah'],answer:1,exp:'Loyalitas yang sehat tidak menutup pengembangan karir. Menimbang dengan matang sambil menyelesaikan tanggung jawab adalah sikap profesional.'},
+{cat:'tkp',diff:'menengah',type:'Kepemimpinan',q:'Sebagai ketua tim, anggota Anda membuat kesalahan yang berdampak pada seluruh proyek. Apa yang Anda lakukan?',opts:['Menyalahkan anggota tersebut di depan seluruh tim','Menanggung kesalahan sendiri tanpa memberitahu siapapun','Berdiskusi privat, memahami penyebab, dan mencari solusi bersama','Melaporkan ke atasan agar anggota mendapat sanksi'],answer:2,exp:'Pemimpin yang baik mencari penyebab, bukan kambing hitam. Diskusi privat menjaga martabat anggota dan membuka jalan solusi.'},
+{cat:'tkp',diff:'menengah',type:'Manajemen Stres',q:'Anda diberi beberapa tugas penting dengan deadline yang hampir bersamaan. Apa yang Anda lakukan?',opts:['Panik dan meminta atasan mengurangi beban kerja','Membuat prioritas berdasarkan urgensi dan dampak, lalu mengerjakan satu per satu','Mengabaikan sebagian tugas yang dianggap tidak penting','Meminta semua rekan membantu agar cepat selesai'],answer:1,exp:'Manajemen stres yang baik dimulai dari prioritisasi. Membuat daftar prioritas adalah pendekatan sistematis yang efektif.'},
+{cat:'tkp',diff:'menengah',type:'Komunikasi',q:'Anda harus menyampaikan keputusan instansi yang tidak populer kepada masyarakat. Cara terbaik?',opts:['Menyampaikan dengan singkat tanpa penjelasan','Menjelaskan alasan keputusan secara transparan dan memberikan ruang untuk pertanyaan','Menghindari pertanyaan dengan mengalihkan topik','Menyalahkan pihak lain atas keputusan tersebut'],answer:1,exp:'Komunikasi publik yang baik harus transparan dan dua arah. Menjelaskan alasan dan memberi ruang tanya-jawab membangun kepercayaan masyarakat.'},
+{cat:'tkp',diff:'menengah',type:'Akuntabilitas',q:'Proyek yang Anda pimpin mengalami keterlambatan akibat berbagai kendala. Apa yang Anda lakukan?',opts:['Mencari alasan dan menyalahkan faktor eksternal','Melaporkan situasi secara jujur kepada atasan beserta rencana perbaikan','Menyembunyikan keterlambatan hingga dapat diatasi sendiri','Meminta perpanjangan waktu tanpa penjelasan'],answer:1,exp:'Akuntabilitas berarti jujur tentang situasi dan proaktif dalam solusi. Melaporkan secara transparan dengan rencana perbaikan membangun kepercayaan.'},
+{cat:'tkp',diff:'menengah',type:'Negosiasi',q:'Anda harus bernegosiasi dengan vendor yang menawarkan harga di atas anggaran. Sikap Anda?',opts:['Menerima harga tersebut karena mendesak','Mencari alternatif vendor atau menegosiasikan harga tanpa mengorbankan kualitas','Membatalkan pengadaan','Meminta tambahan anggaran tanpa berusaha negosiasi'],answer:1,exp:'Negosiasi yang baik mencari solusi win-win. Mencari alternatif atau menegosiasikan harga menunjukkan kemampuan manajerial yang baik.'},
+{cat:'tkp',diff:'menengah',type:'Pengambilan Keputusan Tim',q:'Tim Anda terbagi dua pendapat tentang metode kerja. Sebagai pemimpin, Anda?',opts:['Memaksakan pendapat sendiri','Memfasilitasi diskusi dan mencari titik temu kedua pendapat','Memilih pendapat mayoritas tanpa diskusi','Menunda keputusan sampai ada yang mengalah'],answer:1,exp:'Pemimpin yang baik memfasilitasi dialog dan mencari konsensus, bukan memaksakan kehendak.'},
+{cat:'tkp',diff:'menengah',type:'Evaluasi Diri',q:'Anda menerima kritik dari atasan tentang kinerja Anda. Respons terbaik?',opts:['Membela diri dan menyalahkan situasi','Menerima kritik, mengevaluasi diri, dan membuat rencana perbaikan','Mengabaikan kritik tersebut','Mengajukan protes ke atasan yang lebih tinggi'],answer:1,exp:'Kritik adalah peluang untuk berkembang. Menerima dan mengevaluasi diri menunjukkan kedewasaan profesional.'},
+{cat:'tkp',diff:'menengah',type:'Manajemen Konflik',q:'Dua rekan kerja Anda terlibat konflik yang mengganggu suasana kerja. Tindakan Anda?',opts:['Memihak salah satu rekan','Menjadi mediator yang netral dan membantu mereka mencari solusi','Mengabaikan konflik tersebut','Melaporkan keduanya ke atasan'],answer:1,exp:'Menjadi mediator netral membantu menyelesaikan konflik tanpa memperkeruh suasana.'},
+{cat:'tkp',diff:'menengah',type:'Delegasi Tugas',q:'Anda memiliki terlalu banyak tugas dan tidak bisa menyelesaikan semuanya sendiri. Tindakan terbaik?',opts:['Mengerjakan semuanya sendiri meskipun hasil tidak maksimal','Mendelegasikan sebagian tugas kepada rekan yang kompeten','Mengabaikan tugas yang kurang penting','Meminta atasan mengurangi beban kerja'],answer:1,exp:'Delegasi yang efektif adalah keterampilan penting. Mempercayakan tugas kepada rekan yang kompeten menunjukkan kepercayaan dan manajemen yang baik.'},
+{cat:'tkp',diff:'menengah',type:'Pembinaan',q:'Anda diminta membimbing PNS baru yang kinerjanya di bawah standar. Pendekatan Anda?',opts:['Menegur keras di depan umum','Memberikan bimbingan personal, mengidentifikasi kesulitan, dan memberi contoh konkret','Membiarkannya belajar sendiri','Melaporkan ke atasan agar diganti'],answer:1,exp:'Pembinaan yang efektif bersifat personal dan suportif, membantu PNS baru berkembang sesuai potensinya.'},
+{cat:'tkp',diff:'menengah',type:'Adaptasi Teknologi',q:'Instansi Anda menerapkan aplikasi baru yang kompleks. Banyak rekan senior kesulitan. Sikap Anda?',opts:['Mengabaikan rekan senior','Membantu rekan senior belajar dengan sabar dan bertahap','Mengerjakan tugas mereka sekaligus','Mengusulkan kembali ke sistem lama'],answer:1,exp:'Adaptasi teknologi harus inklusif. Membantu rekan senior belajar menunjukkan solidaritas dan kepemimpinan.'},
+{cat:'tkp',diff:'menengah',type:'Pengelolaan Anggaran',q:'Anggaran kegiatan Anda dipotong 30% namun target tetap sama. Sikap Anda?',opts:['Mengeluh dan meminta tambahan','Merevisi rencana kegiatan secara efisien tanpa mengorbankan kualitas','Mengurangi kualitas kegiatan','Menolak melaksanakan kegiatan'],answer:1,exp:'Efisiensi anggaran menuntut kreativitas. Merevisi rencana kegiatan dengan cermat menunjukkan kemampuan manajerial yang baik.'},
+{cat:'tkp',diff:'menengah',type:'Hubungan Antar Instansi',q:'Instansi lain meminta data yang bersifat sensitif dari unit Anda. Tindakan Anda?',opts:['Langsung memberikan data tersebut','Memastikan permintaan sesuai prosedur dan meminta izin atasan','Menolak mentah-mentah','Mengabaikan permintaan'],answer:1,exp:'Berbagi data antar instansi harus mengikuti prosedur yang berlaku untuk menjaga keamanan informasi.'},
+{cat:'tkp',diff:'menengah',type:'Penyelesaian Masalah',q:'Program kerja Anda gagal mencapai target. Sikap Anda?',opts:['Menyalahkan kondisi eksternal','Menganalisis penyebab kegagalan dan menyusun strategi perbaikan','Menyerah dan tidak melanjutkan program','Mengganti target yang lebih rendah'],answer:1,exp:'Kegagalan adalah pelajaran berharga. Menganalisis penyebab dan menyusun strategi baru menunjukkan ketangguhan profesional.'},
+{cat:'tkp',diff:'menengah',type:'Motivasi Tim',q:'Tim Anda mengalami penurunan semangat kerja. Sebagai pemimpin, Anda?',opts:['Mengabaikan karena itu masalah pribadi','Mengidentifikasi penyebab dan memberikan motivasi serta dukungan','Mengancam dengan sanksi','Mengganti anggota tim yang tidak bersemangat'],answer:1,exp:'Pemimpin yang baik memahami bahwa motivasi tim adalah kunci produktivitas. Identifikasi penyebab dan dukungan adalah pendekatan yang tepat.'},
+{cat:'tkp',diff:'menengah',type:'Etika Digital',q:'Anda menerima email berisi informasi rahasia instansi dari pengirim tidak dikenal. Tindakan Anda?',opts:['Meneruskan ke rekan untuk klarifikasi','Menghapus email dan melaporkan ke bagian keamanan informasi','Membuka dan membaca isinya','Mengabaikannya'],answer:1,exp:'Keamanan informasi adalah prioritas. Melaporkan email mencurigakan ke bagian terkait adalah tindakan yang tepat sesuai protokol keamanan.'},
+{cat:'tkp',diff:'menengah',type:'Pelayanan Prima',q:'Warga mengeluh prosedur pelayanan terlalu berbelit. Respons Anda?',opts:['Menjelaskan bahwa prosedur sudah baku','Mendengarkan keluhan dan menyampaikan masukan ke atasan untuk perbaikan','Menyalahkan warga yang tidak sabar','Menyarankan warga menggunakan jalur lain'],answer:1,exp:'Pelayanan prima berarti responsif terhadap keluhan dan proaktif menyampaikan masukan untuk perbaikan sistem.'},
+{cat:'tkp',diff:'menengah',type:'Profesionalisme',q:'Anda tidak setuju dengan gaya kepemimpinan atasan baru. Sikap Anda?',opts:['Menolak semua arahan atasan','Tetap profesional, menjalankan tugas, dan menyesuaikan diri','Mengajukan pindah unit','Mempengaruhi rekan untuk tidak patuh'],answer:1,exp:'Profesionalisme berarti mampu bekerja dengan berbagai gaya kepemimpinan tanpa mengorbankan kinerja.'},
+{cat:'tkp',diff:'menengah',type:'Koordinasi',q:'Kegiatan Anda membutuhkan dukungan dari beberapa unit kerja. Pendekatan terbaik?',opts:['Meminta masing-masing unit bekerja sendiri','Mengadakan rapat koordinasi untuk menyamakan persepsi dan pembagian tugas','Menyerahkan semua pekerjaan ke satu unit','Bekerja sendiri tanpa koordinasi'],answer:1,exp:'Koordinasi yang baik melalui rapat bersama memastikan semua unit memahami peran dan tanggung jawabnya.'},
+{cat:'tkp',diff:'menengah',type:'Pengembangan Organisasi',q:'Instansi Anda memiliki kesempatan untuk melakukan studi banding ke instansi maju. Sikap Anda?',opts:['Menolak karena sudah puas dengan kondisi saat ini','Mendukung dan berpartisipasi aktif untuk mempelajari praktik terbaik','Mengirim staf yang tidak sibuk saja','Menganggap studi banding hanya buang-buang anggaran'],answer:1,exp:'Studi banding adalah kesempatan belajar dan mengadopsi praktik terbaik untuk kemajuan instansi.'},
+{cat:'tkp',diff:'menengah',type:'Manajemen Waktu',q:'Anda memiliki 5 tugas dengan tingkat urgensi berbeda. Mana yang dikerjakan lebih dulu?',opts:['Tugas yang paling mudah','Tugas yang paling penting dan mendesak','Tugas yang paling disukai','Tugas yang diberikan atasan paling akhir'],answer:1,exp:'Manajemen waktu yang baik memprioritaskan tugas berdasarkan kepentingan dan urgensi, bukan kemudahan atau preferensi pribadi.'},
+{cat:'tkp',diff:'menengah',type:'Pelayanan Inklusif',q:'Kantor Anda belum memiliki fasilitas ramah difabel. Sikap Anda?',opts:['Mengabaikan karena keterbatasan anggaran','Mengusulkan perbaikan bertahap sesuai kemampuan anggaran','Menyarankan difabel dilayani di rumah','Menunggu perintah atasan'],answer:1,exp:'Pelayanan inklusif dapat dimulai dengan langkah-langkah kecil sesuai kemampuan sambil terus memperjuangkan perbaikan.'},
+{cat:'tkp',diff:'menengah',type:'Kreativitas',q:'Anda diminta membuat laporan dengan data yang terbatas. Sikap Anda?',opts:['Menolak membuat laporan','Mengoptimalkan data yang ada dan menjelaskan keterbatasannya','Mengarang data agar laporan terlihat lengkap','Menunda pembuatan laporan'],answer:1,exp:'Kreativitas berarti mengoptimalkan sumber daya yang tersedia dengan jujur mengakui keterbatasannya.'},
+{cat:'tkp',diff:'menengah',type:'Komitmen',q:'Anda ditawari proyek jangka panjang yang menantang. Sikap Anda?',opts:['Menolak karena takut gagal','Menerima dan berkomitmen penuh dengan persiapan matang','Menerima tapi setengah hati','Meminta orang lain mengerjakannya'],answer:1,exp:'Komitmen terhadap tantangan baru menunjukkan profesionalisme dan semangat berkembang.'},
+
+// ===================== TKP HARD (27 soal) =====================
+{cat:'tkp',diff:'hard',type:'Etika Profesi',q:'Anda mengetahui rekan kerja menerima gratifikasi dari pihak ketiga terkait tugasnya. Apa yang Anda lakukan?',opts:['Diam saja karena bukan urusan Anda','Mengingatkan rekan tersebut secara pribadi tentang risiko hukumnya','Ikut menerima gratifikasi agar tidak sendirian','Langsung mempermalukan rekan di hadapan atasan'],answer:1,exp:'Gratifikasi adalah pelanggaran kode etik dan hukum. Mengingatkan secara pribadi memberi kesempatan perbaikan sebelum eskalasi.'},
+{cat:'tkp',diff:'hard',type:'Konflik Kepentingan',q:'Anda diminta memproses permohonan kerabat dekat Anda yang seharusnya melewati prosedur normal. Sikap Anda?',opts:['Memprosesnya lebih cepat karena keluarga','Menjelaskan bahwa prosedur harus diikuti dan meminta kerabat mengikuti antrian normal','Menolak menangani kasus tersebut tanpa penjelasan','Meminta rekan untuk menangani agar tidak terlihat'],answer:1,exp:'Konflik kepentingan harus dihindari. Menegakkan prosedur yang sama untuk semua pihak adalah prinsip keadilan dan integritas.'},
+{cat:'tkp',diff:'hard',type:'Kerja Cerdas',q:'Ada dua cara menyelesaikan tugas: cara A lebih cepat tapi kualitas sedikit lebih rendah, cara B lebih lambat tapi kualitasnya sempurna. Waktu masih cukup. Apa pilihan Anda?',opts:['Cara A agar selesai lebih cepat','Cara B karena kualitas adalah segalanya','Menggabungkan kedua cara sesuai kondisi tugas','Menunggu instruksi atasan dulu sebelum memulai'],answer:2,exp:'Kerja cerdas berarti tidak kaku. Menggabungkan pendekatan sesuai konteks tugas menunjukkan fleksibilitas dan penilaian yang matang.'},
+{cat:'tkp',diff:'hard',type:'Pengambilan Keputusan',q:'Anda dihadapkan pada situasi darurat dan atasan tidak dapat dihubungi. Keputusan harus segera diambil. Apa yang dilakukan?',opts:['Menunggu atasan dapat dihubungi meskipun situasi memburuk','Mengambil keputusan terbaik berdasarkan prosedur yang ada dan melaporkan segera setelah atasan dapat dihubungi','Meminta rekan yang lebih senior memutuskan','Tidak melakukan apa-apa karena khawatir salah'],answer:1,exp:'Dalam situasi darurat, tindakan berdasarkan prosedur yang berlaku lebih baik dari tidak bertindak.'},
+{cat:'tkp',diff:'hard',type:'Profesionalisme',q:'Anda tidak setuju dengan keputusan atasan namun rapat sudah memutuskan hal tersebut. Sikap Anda?',opts:['Terang-terangan menolak melaksanakan keputusan','Melaksanakan keputusan secara profesional sambil menyampaikan pandangan melalui jalur yang tepat','Melaksanakan dengan setengah hati agar hasilnya tidak bagus','Menghasut rekan lain untuk menolak keputusan tersebut'],answer:1,exp:'Profesionalisme berarti mampu memisahkan pendapat pribadi dari tanggung jawab pekerjaan.'},
+{cat:'tkp',diff:'hard',type:'Mengelola Perbedaan',q:'Tim Anda terdiri dari orang-orang dengan latar belakang dan cara kerja yang sangat berbeda. Cara mengelolanya?',opts:['Memaksa semua orang mengikuti cara kerja Anda','Mencari titik temu dan memanfaatkan keberagaman sebagai kekuatan tim','Menghindari konflik dengan tidak menugaskan tugas kepada yang berbeda','Memilih hanya bekerja dengan yang memiliki cara kerja serupa'],answer:1,exp:'Keberagaman dalam tim adalah aset jika dikelola dengan baik. Mencari titik temu menghasilkan solusi yang lebih inovatif.'},
+{cat:'tkp',diff:'hard',type:'Kolaborasi Lintas Unit',q:'Untuk menyelesaikan proyek, Anda memerlukan data dari unit lain yang memiliki prosedur berbeda. Langkah Anda?',opts:['Memaksa unit lain mengikuti prosedur Anda','Memahami prosedur mereka dan mencari mekanisme berbagi data yang saling menguntungkan','Mengumpulkan data tanpa izin','Mengeluh kepada atasan bahwa unit lain tidak kooperatif'],answer:1,exp:'Kolaborasi lintas unit memerlukan fleksibilitas dan penghargaan terhadap prosedur pihak lain.'},
+{cat:'tkp',diff:'hard',type:'Integritas Tingkat Tinggi',q:'Anda menemukan bukti korupsi di instansi Anda yang melibatkan atasan langsung. Tindakan Anda?',opts:['Diam karena takut','Melaporkan melalui jalur whistleblower yang aman sesuai ketentuan','Mengonfrontasi atasan secara langsung','Mengundurkan diri tanpa melapor'],answer:1,exp:'Integritas tinggi berarti berani melaporkan pelanggaran melalui jalur yang tepat meskipun ada risiko.'},
+{cat:'tkp',diff:'hard',type:'Kepemimpinan Krisis',q:'Instansi Anda menghadapi krisis kepercayaan publik akibat skandal. Sebagai pimpinan, langkah pertama Anda?',opts:['Menyalahkan media','Transparan mengakui kesalahan dan menyampaikan rencana perbaikan konkret','Mengabaikan pemberitaan negatif','Mengalihkan isu ke masalah lain'],answer:1,exp:'Krisis kepercayaan hanya bisa dipulihkan dengan transparansi, akuntabilitas, dan rencana perbaikan yang jelas.'},
+{cat:'tkp',diff:'hard',type:'Diplomasi',q:'Anda harus menyampaikan penolakan kebijakan pusat kepada pemerintah daerah. Pendekatan Anda?',opts:['Menyampaikan penolakan secara keras','Menjelaskan alasan penolakan dengan data dan menawarkan alternatif yang konstruktif','Meminta daerah lain yang menyampaikan','Mengabaikan kebijakan pusat'],answer:1,exp:'Diplomasi yang baik menyampaikan penolakan secara konstruktif dengan alternatif yang jelas.'},
+{cat:'tkp',diff:'hard',type:'Manajemen Perubahan',q:'Instansi Anda akan direstrukturisasi yang berdampak pada banyak pegawai. Sikap Anda?',opts:['Menolak restrukturisasi','Membantu mensosialisasikan manfaat perubahan dan mendukung pegawai yang terdampak','Mengabaikan dampak pada pegawai','Mencari keuntungan pribadi dari restrukturisasi'],answer:1,exp:'Manajemen perubahan memerlukan kepemimpinan yang empatik dan komunikatif untuk meminimalkan resistensi.'},
+{cat:'tkp',diff:'hard',type:'Pengendalian Emosi',q:'Anda dituduh melakukan kesalahan fatal yang sebenarnya dilakukan rekan lain. Reaksi Anda?',opts:['Marah dan menyalahkan rekan tersebut','Menjelaskan situasi dengan tenang dan menunjukkan bukti yang ada','Menerima tuduhan untuk menghindari konflik','Membalas menuduh balik'],answer:1,exp:'Pengendalian emosi dalam situasi tidak adil menunjukkan kedewasaan dan profesionalisme tingkat tinggi.'},
+{cat:'tkp',diff:'hard',type:'Etika Birokrasi',q:'Atasan meminta Anda mempercepat proses tender untuk perusahaan tertentu. Sikap Anda?',opts:['Menuruti perintah atasan','Menolak dan menjelaskan bahwa tender harus sesuai prosedur','Mempercepat tanpa memeriksa persyaratan','Meminta perusahaan lain mengalah'],answer:1,exp:'Tender harus dilakukan secara transparan dan kompetitif. Mempercepat untuk pihak tertentu melanggar prinsip pengadaan.'},
+{cat:'tkp',diff:'hard',type:'Pengambilan Risiko',q:'Anda memiliki ide inovatif yang berpotensi besar namun risikonya juga tinggi. Tindakan Anda?',opts:['Tidak mengambil risiko','Menganalisis risiko, menyiapkan mitigasi, dan mengajukan pilot project','Langsung menerapkan ide tersebut','Menyerahkan keputusan ke atasan'],answer:1,exp:'Inovasi memerlukan keberanian mengambil risiko yang terukur dengan mitigasi yang matang.'},
+{cat:'tkp',diff:'hard',type:'Kepemimpinan Moral',q:'Instansi Anda dihadapkan pada pilihan: memenuhi target dengan cara curang atau jujur tapi target tidak tercapai. Sikap Anda?',opts:['Memilih cara curang demi target','Tetap jujur meskipun target tidak tercapai dan melaporkan kendala yang ada','Meminta arahan atasan yang lebih tinggi','Mengundurkan diri'],answer:1,exp:'Kepemimpinan moral memilih kejujuran meskipun konsekuensinya berat. Integritas lebih berharga dari target.'},
+{cat:'tkp',diff:'hard',type:'Resiliensi',q:'Program unggulan yang Anda pimpin gagal total. Tindakan selanjutnya?',opts:['Menyerah dan tidak mau memimpin program lagi','Mengevaluasi kegagalan, mengambil pembelajaran, dan mengajukan program baru yang lebih baik','Menyalahkan tim','Menyembunyikan kegagalan'],answer:1,exp:'Resiliensi adalah kemampuan bangkit dari kegagalan. Evaluasi dan pembelajaran adalah fondasi kesuksesan berikutnya.'},
+{cat:'tkp',diff:'hard',type:'Whistleblowing',q:'Anda menemukan kecurangan sistematis di instansi. Jalur pelaporan pertama yang tepat?',opts:['Media massa','Sistem pelaporan internal (WBS) atau inspektorat','Media sosial','Mengabaikan'],answer:1,exp:'Whistleblowing yang bertanggung jawab dimulai dari jalur internal yang resmi sebelum eskalasi ke eksternal.'},
+{cat:'tkp',diff:'hard',type:'Manajemen Krisis',q:'Bencana alam melanda wilayah kerja Anda. Sebagai pimpinan, prioritas pertama Anda?',opts:['Melaporkan ke pusat','Memastikan keselamatan pegawai dan masyarakat serta memberikan bantuan darurat','Melanjutkan pekerjaan rutin','Menunggu instruksi pusat'],answer:1,exp:'Dalam krisis, keselamatan manusia adalah prioritas utama di atas administrasi dan pelaporan.'},
+{cat:'tkp',diff:'hard',type:'Keputusan Strategis',q:'Anda harus memilih antara mempertahankan program lama yang populer atau program baru yang lebih efektif. Pilihan Anda?',opts:['Mempertahankan yang populer','Memilih yang lebih efektif dengan sosialisasi yang baik','Menggabungkan keduanya tanpa evaluasi','Menunda keputusan'],answer:1,exp:'Keputusan strategis mengutamakan efektivitas jangka panjang meskipun kurang populer, dengan komunikasi yang baik.'},
+{cat:'tkp',diff:'hard',type:'Negosiasi Sulit',q:'Mitra kerja meminta persyaratan yang sangat tidak menguntungkan instansi Anda. Sikap Anda?',opts:['Menerima semua persyaratan','Mencari alternatif dan bernegosiasi untuk kesepakatan yang lebih adil','Mengakhiri kerja sama','Mengabaikan persyaratan'],answer:1,exp:'Negosiasi yang baik tidak menyerah pada tekanan. Mencari alternatif dan kesepakatan yang adil adalah kunci.'},
+{cat:'tkp',diff:'hard',type:'Pengawasan',q:'Anda mencurigai bawahan melakukan manipulasi data. Langkah investigasi yang tepat?',opts:['Langsung memecatnya','Mengumpulkan bukti secara diam-diam dan memeriksa sesuai prosedur','Mengabaikan kecurigaan','Menyebarkan kecurigaan ke rekan lain'],answer:1,exp:'Investigasi harus dilakukan secara profesional dengan mengumpulkan bukti terlebih dahulu sebelum mengambil tindakan.'},
+{cat:'tkp',diff:'hard',type:'Komunikasi Krisis',q:'Media memberitakan hal negatif tentang instansi Anda secara tidak akurat. Respons Anda?',opts:['Mengancam media','Memberikan klarifikasi resmi dengan data yang akurat','Mengabaikan pemberitaan','Menyalahkan media'],answer:1,exp:'Klarifikasi resmi dengan data yang akurat adalah respons profesional terhadap pemberitaan yang tidak tepat.'},
+{cat:'tkp',diff:'hard',type:'Inovasi Radikal',q:'Anda memiliki ide yang mengubah total cara kerja instansi. Pendekatan Anda?',opts:['Langsung menerapkannya','Menyusun naskah akademik, menguji coba, dan mensosialisasikan secara bertahap','Menyimpannya karena terlalu radikal','Membocorkan ke media'],answer:1,exp:'Inovasi radikal memerlukan pendekatan sistematis: kajian akademik, uji coba, dan sosialisasi bertahap.'},
+{cat:'tkp',diff:'hard',type:'Kepemimpinan Etis',q:'Anda menemukan bahwa kebijakan yang Anda tandatangani merugikan masyarakat kecil. Tindakan Anda?',opts:['Mempertahankan kebijakan','Merevisi kebijakan dan meminta maaf kepada publik','Menyalahkan staf','Mengabaikan dampaknya'],answer:1,exp:'Kepemimpinan etis berani mengakui kesalahan dan merevisi kebijakan yang merugikan masyarakat.'},
+{cat:'tkp',diff:'hard',type:'Manajemen Konflik Besar',q:'Konflik antar unit di instansi Anda sudah mengganggu pelayanan publik. Langkah Anda?',opts:['Membiarkan hingga reda sendiri','Memfasilitasi mediasi dan membuat kesepakatan bersama yang mengikat','Memecat semua pihak yang terlibat','Menutup unit yang berkonflik'],answer:1,exp:'Mediasi dan kesepakatan bersama adalah pendekatan yang menyelesaikan akar konflik tanpa merugikan organisasi.'},
+{cat:'tkp',diff:'hard',type:'Pengembangan SDM',q:'Banyak pegawai senior yang gagap teknologi. Program yang tepat adalah?',opts:['Memensiunkan mereka','Membuat program pelatihan yang disesuaikan dengan kemampuan mereka','Mengganti dengan pegawai muda','Membiarkan mereka bekerja tanpa teknologi'],answer:1,exp:'Pengembangan SDM yang baik bersifat inklusif dan disesuaikan dengan kebutuhan belajar masing-masing individu.'},
+{cat:'tkp',diff:'hard',type:'Keputusan Etis',q:'Anda menemukan celah hukum yang bisa dimanfaatkan untuk keuntungan pribadi. Sikap Anda?',opts:['Memanfaatkannya','Melaporkan celah tersebut untuk diperbaiki','Membiarkannya','Memberitahu orang terdekat'],answer:1,exp:'Integritas berarti tidak memanfaatkan celah untuk keuntungan pribadi dan proaktif melaporkannya.'},
+
+// ===================== TIU AMATIR (27 soal) =====================
+{cat:'tiu',diff:'amatir',type:'Analogi Verbal',q:'PANAS : API = DINGIN : ?',opts:['Angin','Es','Hujan','Awan'],answer:1,exp:'Pola analogi: kondisi → sumbernya. Panas dihasilkan oleh Api, maka Dingin dihasilkan oleh Es.'},
+{cat:'tiu',diff:'amatir',type:'Deret Angka',q:'Tentukan angka berikutnya: 2, 4, 8, 16, 32, ...',opts:['48','56','64','60'],answer:2,exp:'Deret geometri rasio 2: tiap angka dikali 2. 32×2=64.'},
+{cat:'tiu',diff:'amatir',type:'Matematika Dasar',q:'Jika 3x + 7 = 22, maka nilai x adalah...',opts:['4','5','6','3'],answer:1,exp:'3x + 7 = 22 → 3x = 15 → x = 5.'},
+{cat:'tiu',diff:'amatir',type:'Silogisme',q:'Semua dokter adalah sarjana. Budi adalah dokter. Maka...',opts:['Budi mungkin bukan sarjana','Budi pasti sarjana','Semua sarjana adalah dokter','Budi belum tentu sarjana'],answer:1,exp:'Silogisme kategoris: Semua dokter=sarjana, Budi=dokter → Budi pasti sarjana. Ingat: tidak berlaku sebaliknya.'},
+{cat:'tiu',diff:'amatir',type:'Analogi Verbal',q:'PULPEN : MENULIS = PISAU : ?',opts:['Dapur','Memotong','Besi','Tajam'],answer:1,exp:'Pola: alat → fungsinya. Pulpen untuk menulis, Pisau untuk memotong.'},
+{cat:'tiu',diff:'amatir',type:'Logika Verbal',q:'Kata yang TIDAK termasuk kelompok: Merah, Biru, Hijau, Panas, Kuning.',opts:['Merah','Hijau','Panas','Kuning'],answer:2,exp:'Merah, Biru, Hijau, Kuning adalah warna. Panas adalah kondisi suhu, bukan warna.'},
+{cat:'tiu',diff:'amatir',type:'Sinonim',q:'Sinonim dari kata AMBIGU adalah...',opts:['Jelas dan tegas','Bermakna ganda atau tidak pasti','Setuju dengan semua pihak','Menentang aturan'],answer:1,exp:'Ambigu = bermakna ganda, tidak jelas, membingungkan.'},
+{cat:'tiu',diff:'amatir',type:'Analogi Verbal',q:'DOKTER : RUMAH SAKIT = GURU : ?',opts:['Murid','Buku','Sekolah','Kelas'],answer:2,exp:'Pola: profesi → tempat bekerja. Dokter di Rumah Sakit, Guru di Sekolah.'},
+{cat:'tiu',diff:'amatir',type:'Matematika Luas',q:'Luas persegi panjang dengan panjang 12 cm dan lebar 8 cm adalah...',opts:['40 cm²','96 cm²','48 cm²','80 cm²'],answer:1,exp:'Luas = panjang × lebar = 12×8 = 96 cm².'},
+{cat:'tiu',diff:'amatir',type:'Matematika Kecepatan',q:'Kendaraan menempuh jarak 150 km dalam 2,5 jam. Kecepatan rata-ratanya...',opts:['50 km/jam','55 km/jam','60 km/jam','75 km/jam'],answer:2,exp:'Kecepatan = jarak ÷ waktu = 150 ÷ 2,5 = 60 km/jam.'},
+{cat:'tiu',diff:'amatir',type:'Deret Angka',q:'Tentukan angka berikutnya: 1, 4, 9, 16, 25, ...',opts:['30','36','35','34'],answer:1,exp:'Deret bilangan kuadrat: 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, 6²=36.'},
+{cat:'tiu',diff:'amatir',type:'Sinonim',q:'Sinonim dari kata URGENSI adalah...',opts:['Lamban','Kepentingan mendesak','Ketidakpastian','Keseimbangan'],answer:1,exp:'Urgensi = kepentingan yang sangat mendesak, keharusan yang tidak bisa ditunda.'},
+{cat:'tiu',diff:'amatir',type:'Analogi',q:'LAPAR : MAKAN = HAUS : ?',opts:['Air','Minum','Dahaga','Segar'],answer:1,exp:'Pola: kondisi → cara mengatasinya. Lapar diatasi Makan, Haus diatasi Minum.'},
+{cat:'tiu',diff:'amatir',type:'Deret Huruf',q:'Tentukan huruf berikutnya: A, C, E, G, ...',opts:['H','I','J','K'],answer:1,exp:'Pola: setiap huruf lompat satu. A→C→E→G→I.'},
+{cat:'tiu',diff:'amatir',type:'Matematika Persentase',q:'20% dari 150 adalah...',opts:['20','25','30','35'],answer:2,exp:'20% × 150 = 20/100 × 150 = 30.'},
+{cat:'tiu',diff:'amatir',type:'Logika Penalaran',q:'Semua kucing adalah mamalia. Semua mamalia bernapas dengan paru-paru. Maka...',opts:['Semua kucing bernapas dengan paru-paru','Semua yang bernapas dengan paru-paru adalah kucing','Kucing tidak bernapas','Tidak dapat disimpulkan'],answer:0,exp:'Silogisme: Kucing=mamalia, mamalia=bernapas paru-paru → kucing=bernapas paru-paru.'},
+{cat:'tiu',diff:'amatir',type:'Perbandingan',q:'Perbandingan uang A:B = 3:5. Jika jumlah uang mereka Rp160.000, berapa uang A?',opts:['Rp60.000','Rp80.000','Rp100.000','Rp120.000'],answer:0,exp:'Total bagian = 3+5 = 8. Uang A = 3/8 × 160.000 = 60.000.'},
+{cat:'tiu',diff:'amatir',type:'Deret Angka',q:'Tentukan angka berikutnya: 5, 10, 20, 40, ...',opts:['50','60','80','100'],answer:2,exp:'Deret geometri rasio 2: 5×2=10, 10×2=20, 20×2=40, 40×2=80.'},
+{cat:'tiu',diff:'amatir',type:'Antonim',q:'Antonim dari kata TINGGI adalah...',opts:['Besar','Rendah','Kecil','Luas'],answer:1,exp:'Tinggi berlawanan dengan rendah.'},
+{cat:'tiu',diff:'amatir',type:'Matematika',q:'Hasil dari 25 × 4 - 30 = ...',opts:['70','80','90','100'],answer:0,exp:'25 × 4 = 100, 100 - 30 = 70.'},
+{cat:'tiu',diff:'amatir',type:'Logika Gambar Sederhana',q:'Mana yang berbeda: (1) Persegi, (2) Segitiga, (3) Lingkaran, (4) Kubus.',opts:['Persegi','Segitiga','Lingkaran','Kubus'],answer:3,exp:'Kubus adalah bangun ruang 3D, yang lain bangun datar 2D.'},
+{cat:'tiu',diff:'amatir',type:'Analogi',q:'PAGI : SARAPAN = MALAM : ?',opts:['Tidur','Makan Malam','Gelap','Bulan'],answer:1,exp:'Pola: waktu → aktivitas yang khas. Pagi identik dengan sarapan, malam identik dengan makan malam.'},
+{cat:'tiu',diff:'amatir',type:'Matematika',q:'Jika sebuah buku dibeli Rp25.000 dijual Rp30.000, berapa persen untung?',opts:['10%','15%','20%','25%'],answer:2,exp:'Untung = 30.000-25.000 = 5.000. Persentase = 5.000/25.000 × 100% = 20%.'},
+{cat:'tiu',diff:'amatir',type:'Sinonim',q:'Sinonim dari kata RASIONAL adalah...',opts:['Emosional','Masuk akal','Irasional','Impulsif'],answer:1,exp:'Rasional = berdasarkan akal sehat, masuk akal, logis.'},
+{cat:'tiu',diff:'amatir',type:'Deret Angka',q:'3, 6, 12, 24, 48, ...',opts:['72','84','96','108'],answer:2,exp:'Deret geometri rasio 2: 48×2=96.'},
+{cat:'tiu',diff:'amatir',type:'Matematika Waktu',q:'2 jam 45 menit + 1 jam 30 menit = ...',opts:['3 jam 75 menit','4 jam 15 menit','3 jam 45 menit','4 jam 25 menit'],answer:1,exp:'2:45 + 1:30 = 3:75 = 4:15.'},
+{cat:'tiu',diff:'amatir',type:'Logika Sederhana',q:'Jika hari ini Rabu, maka 3 hari lagi adalah...',opts:['Jumat','Sabtu','Minggu','Senin'],answer:1,exp:'Rabu+3 hari = Sabtu.'},
+
+// ===================== TIU MENENGAH (27 soal) =====================
+{cat:'tiu',diff:'menengah',type:'Sinonim',q:'Sinonim dari kata KONVERGEN adalah...',opts:['Menyebar','Memusat atau menuju satu titik','Bergerak bersamaan','Berlawanan arah'],answer:1,exp:'Konvergen = memusat, menuju satu titik. Antonimnya divergen (menyebar).'},
+{cat:'tiu',diff:'menengah',type:'Antonim',q:'Antonim dari kata STAGNAN adalah...',opts:['Diam','Berkembang/bergerak maju','Stabil','Menurun'],answer:1,exp:'Stagnan = tidak bergerak/berkembang. Antonimnya berkembang atau dinamis.'},
+{cat:'tiu',diff:'menengah',type:'Perbandingan Terbalik',q:'5 pekerja menyelesaikan pekerjaan dalam 12 hari. Berapa hari untuk 10 pekerja?',opts:['4 hari','6 hari','8 hari','10 hari'],answer:1,exp:'Perbandingan terbalik: 5×12=10×x → x=6.'},
+{cat:'tiu',diff:'menengah',type:'Matematika Pecahan',q:'Hasil dari 3/4 + 2/3 adalah...',opts:['5/7','17/12','5/12','1 1/4'],answer:1,exp:'Samakan penyebut: 3/4=9/12, 2/3=8/12. Jumlah: 17/12 = 1 5/12.'},
+{cat:'tiu',diff:'menengah',type:'Matematika',q:'Jika x² = 49, maka nilai x yang mungkin adalah...',opts:['7 saja','−7 saja','7 atau −7','14'],answer:2,exp:'x²=49 → x=±√49=±7. Kuadrat selalu dua solusi.'},
+{cat:'tiu',diff:'menengah',type:'Deret Angka',q:'2, 6, 12, 20, 30, ...',opts:['40','42','44','45'],answer:1,exp:'Selisih: 4, 6, 8, 10... (bertambah 2). Selisih berikutnya 12: 30+12=42.'},
+{cat:'tiu',diff:'menengah',type:'Antonim',q:'Antonim dari KORUPSI MORAL adalah...',opts:['Kejahatan','Integritas moral','Keserakahan','Kemunafikan'],answer:1,exp:'Korupsi moral = kerusakan nilai/moral. Antonimnya integritas moral.'},
+{cat:'tiu',diff:'menengah',type:'Aritmatika Sosial',q:'Harga beli barang Rp200.000, untung 15%. Harga jualnya...',opts:['Rp215.000','Rp225.000','Rp230.000','Rp240.000'],answer:2,exp:'Untung = 15%×200.000 = 30.000. Harga jual = 200.000+30.000 = 230.000.'},
+{cat:'tiu',diff:'menengah',type:'Deret Campuran',q:'2, 4, 3, 6, 5, 10, ...',opts:['7','8','9','12'],answer:2,exp:'Pola: ×2 lalu -1 bergantian. 5×2=10, 10-1=9.'},
+{cat:'tiu',diff:'menengah',type:'Statistika Dasar',q:'Rata-rata dari 5, 7, 9, 11, 13 adalah...',opts:['7','9','11','13'],answer:1,exp:'(5+7+9+11+13)/5 = 45/5 = 9.'},
+{cat:'tiu',diff:'menengah',type:'Logika Analitis',q:'A lebih tinggi dari B. B lebih tinggi dari C. Siapa paling pendek?',opts:['A','B','C','Tidak dapat ditentukan'],answer:2,exp:'A > B > C, maka C paling pendek.'},
+{cat:'tiu',diff:'menengah',type:'Persentase',q:'Harga naik 25% lalu turun 20%. Harga akhir dibanding awal?',opts:['Tetap','Naik 5%','Turun 0%','Turun 5%'],answer:2,exp:'100×1,25=125; 125×0,8=100. Kembali ke harga awal.'},
+{cat:'tiu',diff:'menengah',type:'Matematika',q:'FPB dari 24 dan 36 adalah...',opts:['6','8','12','18'],answer:2,exp:'24=2³×3, 36=2²×3². FPB=2²×3=12.'},
+{cat:'tiu',diff:'menengah',type:'Deret Huruf',q:'B, D, G, K, ...',opts:['M','N','O','P'],answer:3,exp:'Pola: +2, +3, +4, +5. K huruf ke-11, +5 = huruf ke-16 = P.'},
+{cat:'tiu',diff:'menengah',type:'Probabilitas',q:'Dadu dilempar sekali, peluang muncul angka genap adalah...',opts:['1/6','1/3','1/2','2/3'],answer:2,exp:'Angka genap pada dadu: 2,4,6 = 3 sisi dari 6. Peluang = 3/6 = 1/2.'},
+{cat:'tiu',diff:'menengah',type:'Logika',q:'Jika semua A adalah B, dan semua B adalah C, maka...',opts:['Semua C adalah A','Semua A adalah C','Tidak ada hubungan','Beberapa A bukan C'],answer:1,exp:'Silogisme: A⊆B, B⊆C → A⊆C. Semua A adalah C.'},
+{cat:'tiu',diff:'menengah',type:'Matematika Jam',q:'Sudut terkecil antara jarum jam pukul 03.00 adalah...',opts:['60°','90°','120°','180°'],answer:1,exp:'Pukul 03.00, jarum pendek di 3, jarum panjang di 12. Selisih 3 jam = 3×30°=90°.'},
+{cat:'tiu',diff:'menengah',type:'Deret Angka',q:'100, 90, 81, 73, ...',opts:['64','66','68','70'],answer:1,exp:'Selisih: -10, -9, -8, -7. 73-7=66.'},
+{cat:'tiu',diff:'menengah',type:'Perbandingan',q:'A:B = 2:3, B:C = 4:5. A:C = ...',opts:['8:15','2:5','6:15','3:10'],answer:0,exp:'A:B=2:3=8:12, B:C=4:5=12:15. Jadi A:C=8:15.'},
+{cat:'tiu',diff:'menengah',type:'Logika',q:'Sebagian mahasiswa bekerja paruh waktu. Semua yang bekerja paruh waktu punya penghasilan. Kesimpulan?',opts:['Semua mahasiswa punya penghasilan','Sebagian mahasiswa punya penghasilan','Tidak ada mahasiswa berpenghasilan','Semua yang berpenghasilan adalah mahasiswa'],answer:1,exp:'Sebagian mahasiswa (yang bekerja) punya penghasilan.'},
+{cat:'tiu',diff:'menengah',type:'Matematika',q:'KPK dari 8, 12, dan 20 adalah...',opts:['60','80','120','240'],answer:2,exp:'8=2³, 12=2²×3, 20=2²×5. KPK=2³×3×5=120.'},
+{cat:'tiu',diff:'menengah',type:'Pola Bilangan',q:'1, 3, 7, 15, 31, ...',opts:['47','56','63','64'],answer:2,exp:'Pola: ×2+1. 31×2+1=63.'},
+{cat:'tiu',diff:'menengah',type:'Geometri',q:'Keliling lingkaran dengan diameter 14 cm (π=22/7) adalah...',opts:['22 cm','44 cm','66 cm','88 cm'],answer:1,exp:'Keliling = π×d = 22/7×14 = 44 cm.'},
+{cat:'tiu',diff:'menengah',type:'Aritmatika',q:'0,25 × 1/2 = ...',opts:['0,05','0,125','0,25','0,5'],answer:1,exp:'0,25 = 1/4. 1/4 × 1/2 = 1/8 = 0,125.'},
+{cat:'tiu',diff:'menengah',type:'Logika Waktu',q:'Jika sekarang pukul 09.15, 100 menit kemudian pukul?',opts:['10.35','10.55','11.15','11.35'],answer:1,exp:'100 menit = 1 jam 40 menit. 09.15 + 1:40 = 10.55.'},
+{cat:'tiu',diff:'menengah',type:'Deret',q:'2, 5, 11, 23, ...',opts:['35','40','47','50'],answer:2,exp:'Pola: ×2+1. 2×2+1=5, 5×2+1=11, 11×2+1=23, 23×2+1=47.'},
+{cat:'tiu',diff:'menengah',type:'Analogi',q:'DOKTER : STETOSKOP = PELUKIS : ?',opts:['Kuas','Kanvas','Galeri','Warna'],answer:0,exp:'Pola: profesi → alat utamanya. Dokter dengan stetoskop, pelukis dengan kuas.'},
+
+// ===================== TIU HARD (27 soal) =====================
+{cat:'tiu',diff:'hard',type:'Deret Fibonacci',q:'1, 1, 2, 3, 5, 8, 13, ...',opts:['18','19','20','21'],answer:3,exp:'Deret Fibonacci: tiap angka = jumlah dua sebelumnya. 8+13=21.'},
+{cat:'tiu',diff:'hard',type:'Logika Deduktif',q:'Jika hujan, jalanan basah. Jalanan tidak basah. Kesimpulan?',opts:['Hari ini hujan','Hari ini tidak hujan','Mungkin hujan','Tidak bisa disimpulkan'],answer:1,exp:'Modus Tollens: P→Q, ¬Q → ¬P. Jalanan tidak basah → tidak hujan.'},
+{cat:'tiu',diff:'hard',type:'Persentase',q:'Harga naik 20% lalu turun 20%. Perubahan dari harga awal?',opts:['Tetap','Turun 4%','Naik 4%','Turun 2%'],answer:1,exp:'100×1,2=120; 120×0,8=96. Turun 4%.'},
+{cat:'tiu',diff:'hard',type:'Deret Campuran',q:'3, 6, 5, 10, 9, 18, 17, ...',opts:['32','34','33','35'],answer:1,exp:'Pola: ×2 lalu -1. 17×2=34.'},
+{cat:'tiu',diff:'hard',type:'Deret Angka',q:'100, 95, 85, 70, 50, ...',opts:['25','30','20','35'],answer:0,exp:'Selisih: -5, -10, -15, -20, -25. 50-25=25.'},
+{cat:'tiu',diff:'hard',type:'Penalaran Logis',q:'Semua mamalia berdarah panas. Paus adalah mamalia. Ikan berdarah dingin. Maka...',opts:['Paus adalah ikan','Paus berdarah dingin','Paus berdarah panas','Semua hewan berdarah panas'],answer:2,exp:'Silogisme: Mamalia=darah panas, Paus=mamalia → Paus darah panas.'},
+{cat:'tiu',diff:'hard',type:'Logika',q:'Tidak ada siswa yang tidak belajar. Andi adalah siswa. Maka...',opts:['Andi mungkin tidak belajar','Andi pasti belajar','Andi bukan siswa rajin','Tidak bisa disimpulkan'],answer:1,exp:'Semua siswa belajar. Andi=siswa → Andi pasti belajar.'},
+{cat:'tiu',diff:'hard',type:'Kombinatorika',q:'Banyak susunan 3 huruf dari A, B, C, D, E dengan huruf boleh berulang...',opts:['60','125','243','120'],answer:1,exp:'5³ = 125. Setiap posisi bisa diisi 5 pilihan huruf.'},
+{cat:'tiu',diff:'hard',type:'Deret Kompleks',q:'1, 4, 9, 16, 25, 36, 49, ...',opts:['56','64','72','81'],answer:1,exp:'Bilangan kuadrat: 1², 2², 3²... 8²=64.'},
+{cat:'tiu',diff:'hard',type:'Probabilitas',q:'Dua dadu dilempar, peluang jumlah angka 7 adalah...',opts:['1/6','1/8','5/36','1/12'],answer:0,exp:'Jumlah 7: 6 cara dari 36 total. Peluang=6/36=1/6.'},
+{cat:'tiu',diff:'hard',type:'Logika',q:'Semua koruptor dihukum. Sebagian pejabat adalah koruptor. Kesimpulan?',opts:['Semua pejabat dihukum','Sebagian pejabat dihukum','Tidak ada pejabat dihukum','Semua yang dihukum adalah pejabat'],answer:1,exp:'Sebagian pejabat (yang koruptor) dihukum.'},
+{cat:'tiu',diff:'hard',type:'Geometri',q:'Volume kubus dengan luas permukaan 96 cm² adalah...',opts:['48 cm³','64 cm³','96 cm³','128 cm³'],answer:1,exp:'Luas=6s²=96 → s²=16 → s=4. Volume=s³=64 cm³.'},
+{cat:'tiu',diff:'hard',type:'Aritmatika',q:'(5²-3²) × 2 = ...',opts:['16','24','32','40'],answer:2,exp:'5²=25, 3²=9. (25-9)×2 = 16×2 = 32.'},
+{cat:'tiu',diff:'hard',type:'Deret',q:'2, 3, 7, 16, 32, ...',opts:['57','58','60','65'],answer:0,exp:'Selisih: +1, +4, +9, +16 (kuadrat). Selanjutnya +25. 32+25=57.'},
+{cat:'tiu',diff:'hard',type:'Logika Analitis',q:'Di antrian, A di depan B. C di belakang B. A di belakang D. Siapa paling depan?',opts:['A','B','C','D'],answer:3,exp:'Urutan: D-A-B-C. D paling depan.'},
+{cat:'tiu',diff:'hard',type:'Matematika',q:'Jika 2ˣ=32, maka x=...',opts:['3','4','5','6'],answer:2,exp:'2ˣ=32=2⁵ → x=5.'},
+{cat:'tiu',diff:'hard',type:'Persentase Kompleks',q:'Populasi naik 10% tahun pertama, naik 20% tahun kedua. Kenaikan total?',opts:['30%','32%','15%','28%'],answer:1,exp:'100×1,1=110; 110×1,2=132. Kenaikan total 32%.'},
+{cat:'tiu',diff:'hard',type:'Kecepatan',q:'Jarak 240 km. Berangkat 06.00, sampai 10.00. Kecepatan rata-rata?',opts:['50 km/jam','55 km/jam','60 km/jam','70 km/jam'],answer:2,exp:'Waktu = 4 jam. Kecepatan = 240/4 = 60 km/jam.'},
+{cat:'tiu',diff:'hard',type:'Deret Fibonacci',q:'1, 2, 3, 5, 8, 13, 21, ...',opts:['29','34','35','36'],answer:1,exp:'13+21=34.'},
+{cat:'tiu',diff:'hard',type:'Logika',q:'Semua penerbang adalah pemberani. Sebagian pemberani adalah tentara. Kesimpulan?',opts:['Semua penerbang adalah tentara','Sebagian penerbang mungkin tentara','Tidak ada hubungan','Semua tentara adalah penerbang'],answer:1,exp:'Tidak bisa disimpulkan pasti. Sebagian penerbang mungkin tentara.'},
+{cat:'tiu',diff:'hard',type:'Aritmatika',q:'0,125 × 400 = ...',opts:['25','50','75','100'],answer:1,exp:'0,125 = 1/8. 1/8 × 400 = 50.'},
+{cat:'tiu',diff:'hard',type:'Deret',q:'1, 11, 21, 1211, 111221, ...',opts:['312211','312111','321211','311221'],answer:0,exp:'Deret look-and-say: 111221 → tiga 1, dua 2, satu 1 = 312211.'},
+{cat:'tiu',diff:'hard',type:'Matematika',q:'Akar dari 144 + akar dari 25 = ...',opts:['13','15','17','19'],answer:2,exp:'√144=12, √25=5. 12+5=17.'},
+{cat:'tiu',diff:'hard',type:'Sistem Persamaan',q:'x+y=10, x-y=4. Nilai x adalah...',opts:['5','6','7','8'],answer:2,exp:'Dari eliminasi: 2x=14 → x=7.'},
+{cat:'tiu',diff:'hard',type:'Probabilitas',q:'Koin dilempar 3 kali, peluang muncul minimal 2 angka adalah...',opts:['1/2','3/8','5/8','1/4'],answer:0,exp:'Total 8 kemungkinan. 2 atau 3 angka: AAG, AGA, GAA, AAA = 4. Peluang=4/8=1/2.'},
+{cat:'tiu',diff:'hard',type:'Deret Kompleks',q:'1, 3, 4, 8, 15, 27, ...',opts:['37','42','50','52'],answer:2,exp:'Pola: tiga sebelumnya dijumlahkan. 8+15+27=50.'},
+{cat:'tiu',diff:'hard',type:'Logika',q:'Jika A=B maka C≠D. Jika C=D maka?',opts:['A=B','A≠B','A>B','Tidak dapat ditentukan'],answer:1,exp:'Kontraposisi: C=D → A≠B.'},
+
+// ===================== TWK AMATIR (26 soal) =====================
+{cat:'twk',diff:'amatir',type:'Sejarah Nasional',q:'Proklamasi kemerdekaan Indonesia dibacakan pada tanggal dan di mana?',opts:['17 Agustus 1945 di Istana Merdeka','17 Agustus 1945 di Jl. Pegangsaan Timur No. 56, Jakarta','18 Agustus 1945 di Gedung Pancasila','15 Agustus 1945 di Lapangan Ikada'],answer:1,exp:'Proklamasi dibacakan Soekarno-Hatta pada 17 Agustus 1945 di Jl. Pegangsaan Timur No. 56.'},
+{cat:'twk',diff:'amatir',type:'Nasionalisme',q:'Wujud bela negara paling tepat bagi seorang pelajar/mahasiswa adalah...',opts:['Mengikuti latihan militer','Belajar sungguh-sungguh dan berprestasi','Menolak semua pengaruh asing','Ikut demonstrasi setiap hari'],answer:1,exp:'Bela negara bagi pelajar adalah berprestasi dan berkontribusi pada kemajuan bangsa.'},
+{cat:'twk',diff:'amatir',type:'Pancasila',q:'Nilai sila ke-2 antara lain...',opts:['Mengakui persamaan derajat, hak, dan kewajiban sesama manusia','Percaya kepada Tuhan','Mengutamakan musyawarah','Menjaga persatuan'],answer:0,exp:'Sila ke-2 = pengakuan persamaan harkat dan martabat manusia.'},
+{cat:'twk',diff:'amatir',type:'Sistem Pemerintahan',q:'Indonesia menganut sistem pemerintahan...',opts:['Presidensial murni','Parlementer','Presidensial, presiden kepala negara sekaligus kepala pemerintahan','Federal'],answer:2,exp:'Indonesia menganut sistem presidensial: presiden adalah kepala negara dan kepala pemerintahan.'},
+{cat:'twk',diff:'amatir',type:'Pancasila',q:'Implementasi sila ke-4 dalam kehidupan sehari-hari...',opts:['Menggunakan kekerasan','Mengedepankan musyawarah mufakat','Keputusan hanya oleh pemimpin','Menerima suara mayoritas mutlak mengabaikan minoritas'],answer:1,exp:'Sila ke-4 mengedepankan musyawarah untuk mufakat.'},
+{cat:'twk',diff:'amatir',type:'UUD 1945',q:'Lembaga yang berwenang membuat UU bersama presiden adalah...',opts:['Mahkamah Agung','DPR','Mahkamah Konstitusi','Komisi Yudisial'],answer:1,exp:'DPR memegang kekuasaan membentuk UU (Pasal 20 UUD 1945).'},
+{cat:'twk',diff:'amatir',type:'Pancasila Historis',q:'Sidang BPUPKI pertama membahas dasar negara pada...',opts:['1 Juni 1945','17 Agustus 1945','18 Agustus 1945','22 Juni 1945'],answer:0,exp:'1 Juni 1945 diperingati sebagai Hari Lahir Pancasila.'},
+{cat:'twk',diff:'amatir',type:'Sejarah',q:'Organisasi pergerakan nasional pertama berdiri 20 Mei 1908 adalah...',opts:['Sarekat Islam','Indische Partij','Budi Utomo','Partai Nasional Indonesia'],answer:2,exp:'Budi Utomo berdiri 20 Mei 1908, diperingati sebagai Hari Kebangkitan Nasional.'},
+{cat:'twk',diff:'amatir',type:'Pancasila',q:'Nilai sila ke-5 tercermin dalam...',opts:['Kepentingan pribadi','Akses merata terhadap pendidikan dan kesehatan','Pembangunan di wilayah maju saja','Keistimewaan golongan tertentu'],answer:1,exp:'Sila ke-5 menuntut distribusi keadilan yang merata bagi seluruh rakyat.'},
+{cat:'twk',diff:'amatir',type:'Demokrasi',q:'Demokrasi Pancasila berbeda dari demokrasi liberal karena...',opts:['Tidak mengizinkan pemilu','Mengutamakan musyawarah mufakat','Hanya pemimpin yang memutuskan','Menolak HAM'],answer:1,exp:'Demokrasi Pancasila menekankan musyawarah mufakat dan keseimbangan.'},
+{cat:'twk',diff:'amatir',type:'Sejarah Reformasi',q:'Tuntutan utama gerakan reformasi 1998 adalah...',opts:['Pembubaran DPR','Pemberantasan KKN','Penghapusan Pancasila','Pembentukan negara federal'],answer:1,exp:'Reformasi menuntut pemberantasan KKN, penegakan supremasi hukum, dan otonomi daerah.'},
+{cat:'twk',diff:'amatir',type:'Lambang Negara',q:'Warna merah pada bendera Indonesia melambangkan...',opts:['Keberanian','Kesucian','Kekayaan','Kemakmuran'],answer:0,exp:'Merah melambangkan keberanian, putih melambangkan kesucian.'},
+{cat:'twk',diff:'amatir',type:'Sumpah Pemuda',q:'Sumpah Pemuda diikrarkan pada tahun...',opts:['1926','1928','1930','1945'],answer:1,exp:'Sumpah Pemuda diikrarkan pada 28 Oktober 1928 dalam Kongres Pemuda II.'},
+{cat:'twk',diff:'amatir',type:'Bahasa Indonesia',q:'Bahasa Indonesia diresmikan sebagai bahasa negara dalam...',opts:['Sumpah Pemuda','Pasal 36 UUD 1945','Piagam Jakarta','UU No. 24 Tahun 2009'],answer:1,exp:'Pasal 36 UUD 1945 menyatakan bahasa negara adalah Bahasa Indonesia.'},
+{cat:'twk',diff:'amatir',type:'Pancasila',q:'Lambang sila ke-3 adalah...',opts:['Bintang','Rantai','Pohon beringin','Kepala banteng'],answer:2,exp:'Pohon beringin melambangkan sila ke-3: Persatuan Indonesia.'},
+{cat:'twk',diff:'amatir',type:'Lagu Kebangsaan',q:'Indonesia Raya pertama kali diperdengarkan pada...',opts:['Proklamasi 1945','Kongres Pemuda II 1928','BPUPKI 1945','Hari Kemerdekaan 1945'],answer:1,exp:'Indonesia Raya pertama kali diperdengarkan W.R. Supratman pada Kongres Pemuda II, 28 Oktober 1928.'},
+{cat:'twk',diff:'amatir',type:'Hari Nasional',q:'Hari Lahir Pancasila diperingati setiap tanggal...',opts:['17 Agustus','1 Juni','28 Oktober','20 Mei'],answer:1,exp:'1 Juni diperingati sebagai Hari Lahir Pancasila berdasarkan Keppres No. 24 Tahun 2016.'},
+{cat:'twk',diff:'amatir',type:'Pemerintahan',q:'Masa jabatan presiden dalam satu periode adalah...',opts:['4 tahun','5 tahun','6 tahun','7 tahun'],answer:1,exp:'Masa jabatan presiden adalah 5 tahun, maksimal 2 periode (Pasal 7 UUD 1945).'},
+{cat:'twk',diff:'amatir',type:'Pancasila',q:'Rumusan Pancasila yang sah tercantum dalam...',opts:['Piagam Jakarta','Pembukaan UUD 1945 alinea ke-4','Pidato Soekarno 1 Juni 1945','Dekrit Presiden 1959'],answer:1,exp:'Rumusan Pancasila yang sah terdapat dalam Pembukaan UUD 1945 alinea ke-4.'},
+{cat:'twk',diff:'amatir',type:'Bhinneka Tunggal Ika',q:'Bhinneka Tunggal Ika artinya...',opts:['Bersatu kita teguh','Berbeda-beda tetapi tetap satu','Bersama selamanya','Satu untuk semua'],answer:1,exp:'Bhinneka Tunggal Ika = berbeda-beda tetapi tetap satu jua.'},
+{cat:'twk',diff:'amatir',type:'UUD 1945',q:'UUD 1945 disahkan oleh...',opts:['BPUPKI','PPKI','KNIP','DPR'],answer:1,exp:'UUD 1945 disahkan oleh PPKI pada 18 Agustus 1945.'},
+{cat:'twk',diff:'amatir',type:'Pahlawan Nasional',q:'Bapak Pendidikan Nasional adalah...',opts:['Soekarno','Ki Hajar Dewantara','Mohammad Hatta','Sutan Syahrir'],answer:1,exp:'Ki Hajar Dewantara diperingati sebagai Bapak Pendidikan Nasional.'},
+{cat:'twk',diff:'amatir',type:'Konstitusi',q:'Sifat UUD 1945 adalah...',opts:['Kaku dan permanen','Fleksibel dan singkat','Panjang dan rinci','Tidak bisa diubah'],answer:1,exp:'UUD 1945 bersifat singkat dan fleksibel (flexible constitution).'},
+{cat:'twk',diff:'amatir',type:'Pancasila',q:'Sila yang menekankan hubungan manusia dengan Tuhan adalah sila...',opts:['Pertama','Kedua','Ketiga','Keempat'],answer:0,exp:'Sila pertama: Ketuhanan Yang Maha Esa mengatur hubungan manusia dengan Tuhan.'},
+{cat:'twk',diff:'amatir',type:'NKRI',q:'Indonesia adalah negara kesatuan yang berbentuk...',opts:['Kerajaan','Republik','Federal','Monarki'],answer:1,exp:'Pasal 1 ayat 1 UUD 1945: Negara Indonesia adalah negara kesatuan yang berbentuk republik.'},
+{cat:'twk',diff:'amatir',type:'Geografi',q:'Indonesia terletak di antara dua benua yaitu...',opts:['Asia dan Eropa','Asia dan Australia','Australia dan Afrika','Asia dan Afrika'],answer:1,exp:'Indonesia terletak di antara Benua Asia dan Australia serta dua samudera.'},
+
+// ===================== TWK MENENGAH (26 soal) =====================
+{cat:'twk',diff:'menengah',type:'Pancasila',q:'Sila ke-3 tercermin dalam semua perilaku berikut, KECUALI...',opts:['Mengutamakan kepentingan bangsa','Menjaga kerukunan','Menggunakan produk dalam negeri','Memaksakan budaya daerah sendiri'],answer:3,exp:'Memaksakan budaya bertentangan dengan sila ke-3 yang mengedepankan Bhinneka Tunggal Ika.'},
+{cat:'twk',diff:'menengah',type:'UUD 1945',q:'Pasal yang menjamin hak warga negara mendapat pendidikan adalah...',opts:['Pasal 27 ayat 1','Pasal 28C','Pasal 31 ayat 1','Pasal 33 ayat 1'],answer:2,exp:'Pasal 31 ayat 1: "Setiap warga negara berhak mendapat pendidikan."'},
+{cat:'twk',diff:'menengah',type:'UUD 1945',q:'Berdasarkan Pasal 1 ayat 3, Indonesia adalah...',opts:['Negara kesatuan republik','Negara hukum','Negara demokrasi','Negara federal'],answer:1,exp:'Pasal 1 ayat 3: "Negara Indonesia adalah negara hukum."'},
+{cat:'twk',diff:'menengah',type:'Sejarah NKRI',q:'Inisiator utama Sumpah Pemuda 1928 adalah...',opts:['Soekarno dan Hatta','Para pemuda dari berbagai organisasi kepemudaan','Partai Nasional Indonesia','Budi Utomo saja'],answer:1,exp:'Sumpah Pemuda lahir dari Kongres Pemuda II yang dihadiri berbagai organisasi pemuda.'},
+{cat:'twk',diff:'menengah',type:'Pancasila',q:'Pancasila sebagai dasar negara berarti...',opts:['Hanya simbol','Seluruh peraturan tidak boleh bertentangan dengannya','Hanya untuk aparatur negara','Bisa diganti'],answer:1,exp:'Pancasila adalah sumber dari segala sumber hukum.'},
+{cat:'twk',diff:'menengah',type:'Sejarah Kemerdekaan',q:'Peristiwa Rengasdengklok bertujuan...',opts:['Merayakan kekalahan Jepang','Mendesak Soekarno-Hatta memproklamasikan kemerdekaan','Menandatangani naskah proklamasi','Membahas Piagam Jakarta'],answer:1,exp:'Para pemuda membawa Soekarno-Hatta ke Rengasdengklok agar segera memproklamasikan kemerdekaan.'},
+{cat:'twk',diff:'menengah',type:'Wawasan Nusantara',q:'Wawasan Nusantara adalah cara pandang terhadap...',opts:['Hubungan luar negeri','Diri dan lingkungannya sebagai negara kepulauan','Sistem pertahanan militer','Kebijakan ekonomi'],answer:1,exp:'Wawasan Nusantara = cara pandang terhadap diri dan lingkungan sebagai satu kesatuan.'},
+{cat:'twk',diff:'menengah',type:'Ketahanan Nasional',q:'Ancaman non-militer terhadap ketahanan nasional...',opts:['Invasi militer','Pemberontakan bersenjata','Serangan siber dan disinformasi','Latihan perang gabungan'],answer:2,exp:'Ancaman non-militer meliputi serangan siber, disinformasi, dan krisis ekonomi.'},
+{cat:'twk',diff:'menengah',type:'UUD 1945',q:'Mahkamah Konstitusi berwenang untuk...',opts:['Mengadili pidana umum','Menguji UU terhadap UUD 1945','Membuat peraturan pemerintah','Memilih anggota KPU'],answer:1,exp:'MK berwenang menguji UU terhadap UUD 1945.'},
+{cat:'twk',diff:'menengah',type:'Konstitusi',q:'Amandemen UUD 1945 dilakukan sebanyak...',opts:['2 kali','3 kali','4 kali','5 kali'],answer:2,exp:'UUD 1945 diamandemen 4 kali: 1999, 2000, 2001, dan 2002.'},
+{cat:'twk',diff:'menengah',type:'Lembaga Negara',q:'Lembaga yang bertugas mengawasi keuangan negara secara independen adalah...',opts:['Kemenkeu','BPK','KPK','OJK'],answer:1,exp:'BPK bertugas memeriksa pengelolaan dan tanggung jawab keuangan negara (Pasal 23E).'},
+{cat:'twk',diff:'menengah',type:'Otonomi Daerah',q:'Otonomi daerah diatur dalam UU Nomor...',opts:['UU No. 22/1999','UU No. 23/2014','UU No. 32/2004','UU No. 12/2011'],answer:1,exp:'UU No. 23 Tahun 2014 tentang Pemerintahan Daerah mengatur otonomi daerah.'},
+{cat:'twk',diff:'menengah',type:'Pemilu',q:'Pemilu di Indonesia diselenggarakan oleh...',opts:['DPR','KPU','Bawaslu','MK'],answer:1,exp:'KPU adalah lembaga penyelenggara pemilu yang bersifat nasional, tetap, dan mandiri.'},
+{cat:'twk',diff:'menengah',type:'Hak Asasi',q:'Hak asasi manusia dijamin dalam UUD 1945 Pasal...',opts:['Pasal 26-28','Pasal 28A-28J','Pasal 29-30','Pasal 30-34'],answer:1,exp:'HAM dijamin dalam Pasal 28A sampai 28J UUD 1945 hasil amandemen kedua.'},
+{cat:'twk',diff:'menengah',type:'Pancasila',q:'Pancasila sebagai ideologi terbuka berarti...',opts:['Bisa diganti','Dapat berinteraksi dengan perkembangan zaman','Tidak memiliki nilai dasar','Hanya berlaku sementara'],answer:1,exp:'Ideologi terbuka berarti nilai-nilainya dapat dikontekstualisasikan dengan perkembangan zaman.'},
+{cat:'twk',diff:'menengah',type:'DPR',q:'Fungsi DPR menurut UUD 1945 meliputi...',opts:['Legislasi, anggaran, pengawasan','Yudikatif, eksekutif, legislatif','Pemerintahan, pembangunan, pengawasan','Legislasi, yudikasi, anggaran'],answer:0,exp:'DPR memiliki tiga fungsi: legislasi, anggaran, dan pengawasan (Pasal 20A).'},
+{cat:'twk',diff:'menengah',type:'Sejarah',q:'Konferensi Meja Bundar 1949 menghasilkan...',opts:['Kemerdekaan penuh Indonesia','Pengakuan kedaulatan RI dalam bentuk RIS','Penyerahan Irian Barat','Pembubaran KNIL'],answer:1,exp:'KMB menghasilkan pengakuan Belanda atas kedaulatan Indonesia dalam bentuk RIS.'},
+{cat:'twk',diff:'menengah',type:'Dekrit Presiden',q:'Dekrit Presiden 5 Juli 1959 berisi...',opts:['Pembubaran DPR','Kembali ke UUD 1945','Pembentukan MPRS','Pemberlakuan sistem federal'],answer:1,exp:'Dekrit Presiden 1959 menyatakan kembali ke UUD 1945.'},
+{cat:'twk',diff:'menengah',type:'Politik Luar Negeri',q:'Politik luar negeri Indonesia bersifat...',opts:['Memihak blok tertentu','Bebas aktif','Netral pasif','Ofensif'],answer:1,exp:'Politik luar negeri Indonesia adalah bebas aktif.'},
+{cat:'twk',diff:'menengah',type:'Kewarganegaraan',q:'Asas kewarganegaraan yang dianut Indonesia adalah...',opts:['Ius soli murni','Ius sanguinis dan ius soli terbatas','Ius sanguinis murni','Hanya naturalisasi'],answer:1,exp:'Indonesia menganut campuran ius sanguinis (keturunan) dan ius soli terbatas (kelahiran).'},
+{cat:'twk',diff:'menengah',type:'BPK',q:'Anggota BPK dipilih oleh...',opts:['Presiden','DPR','MA','MK'],answer:1,exp:'Anggota BPK dipilih oleh DPR dengan memperhatikan pertimbangan DPD.'},
+{cat:'twk',diff:'menengah',type:'APBN',q:'APBN ditetapkan setiap tahun dengan...',opts:['Keputusan Presiden','Undang-Undang','Peraturan Pemerintah','Peraturan Menteri Keuangan'],answer:1,exp:'APBN ditetapkan dengan Undang-Undang.'},
+{cat:'twk',diff:'menengah',type:'Pancasila',q:'Gotong royong adalah perwujudan sila...',opts:['Pertama','Kedua','Keempat','Kelima'],answer:3,exp:'Gotong royong mencerminkan sila kelima.'},
+{cat:'twk',diff:'menengah',type:'Integrasi Nasional',q:'Faktor penghambat integrasi nasional...',opts:['Pembangunan merata','Etnosentrisme dan primordialisme','Pendidikan yang baik','Toleransi'],answer:1,exp:'Etnosentrisme dan primordialisme menghambat integrasi.'},
+{cat:'twk',diff:'menengah',type:'HAM',q:'Komnas HAM dibentuk berdasarkan...',opts:['UU No. 39/1999','UU No. 26/2000','Keppres No. 50/1993','Tap MPR'],answer:0,exp:'Komnas HAM dibentuk berdasarkan UU No. 39 Tahun 1999.'},
+{cat:'twk',diff:'menengah',type:'Pancasila',q:'Nilai dasar Pancasila bersifat...',opts:['Berubah-ubah','Tetap dan tidak berubah','Fleksibel sesuai zaman','Tergantung rezim'],answer:1,exp:'Nilai dasar Pancasila bersifat tetap dan tidak berubah.'},
+
+// ===================== TWK HARD (26 soal) =====================
+{cat:'twk',diff:'hard',type:'Bhinneka Tunggal Ika',q:'Bhinneka Tunggal Ika pertama kali terdapat dalam...',opts:['Pembukaan UUD 1945','Kakawin Sutasoma karya Mpu Tantular','Piagam Jakarta','Sumpah Pemuda 1928'],answer:1,exp:'Berasal dari Kakawin Sutasoma (abad ke-14) karya Mpu Tantular.'},
+{cat:'twk',diff:'hard',type:'UUD 1945',q:'Hak warga negara yang dijamin Pasal 28D antara lain...',opts:['Hak memiliki senjata','Hak atas pengakuan, jaminan, perlindungan, kepastian hukum yang adil','Hak tidak membayar pajak','Hak mendirikan parpol tanpa syarat'],answer:1,exp:'Pasal 28D: hak atas pengakuan, jaminan, perlindungan, kepastian hukum yang adil.'},
+{cat:'twk',diff:'hard',type:'Sejarah',q:'Perjanjian Linggarjati 1947 mengakui kedaulatan RI atas...',opts:['Seluruh Hindia Belanda','Jawa, Madura, dan Sumatera','Jawa dan Bali','Seluruh Jawa'],answer:1,exp:'Linggarjati: Belanda mengakui RI secara de facto atas Jawa, Madura, dan Sumatera.'},
+{cat:'twk',diff:'hard',type:'Sistem Hukum',q:'Hierarki peraturan perundangan menurut UU No. 12/2011 yang benar...',opts:['UUD 1945 → Perpu → UU → PP → Perpres → Perda','UU → UUD 1945 → PP → Perda','PP → UU → UUD 1945 → Perda','Perda → PP → UU → UUD 1945'],answer:0,exp:'Hierarki: UUD 1945 → Tap MPR → UU/Perpu → PP → Perpres → Perda.'},
+{cat:'twk',diff:'hard',type:'Teori Negara',q:'Teori kedaulatan yang dianut Indonesia adalah...',opts:['Kedaulatan Tuhan','Kedaulatan Raja','Kedaulatan Rakyat','Kedaulatan Hukum'],answer:2,exp:'Indonesia menganut kedaulatan rakyat (Pasal 1 ayat 2).'},
+{cat:'twk',diff:'hard',type:'Hukum Tata Negara',q:'Presiden dapat diberhentikan oleh MPR atas usul DPR jika...',opts:['Kebijakannya tidak populer','Terbukti melanggar hukum atau tidak lagi memenuhi syarat','Masa jabatannya habis','Kalah dalam pemilu'],answer:1,exp:'Presiden dapat diberhentikan jika terbukti melanggar hukum (Pasal 7A UUD 1945).'},
+{cat:'twk',diff:'hard',type:'Sejarah Konstitusi',q:'Konstitusi RIS 1949 bersifat...',opts:['Kesatuan','Federal','Parlementer','Presidensial'],answer:1,exp:'Konstitusi RIS menganut sistem federal sebagai hasil KMB 1949.'},
+{cat:'twk',diff:'hard',type:'Hubungan Internasional',q:'Indonesia dalam sengketa Sipadan-Ligitan menggunakan prinsip...',opts:['Uti possidetis juris','Efektivitas penguasaan','Res nullius','Terra nullius'],answer:1,exp:'Malaysia menang berdasarkan asas efektivitas penguasaan.'},
+{cat:'twk',diff:'hard',type:'Pancasila',q:'Notonegoro menyebut Pancasila sebagai...',opts:['Ideologi terbuka','Staatsfundamentalnorm','Weltanschauung','Philosophische grondslag'],answer:1,exp:'Menurut Notonegoro, Pancasila adalah staatsfundamentalnorm.'},
+{cat:'twk',diff:'hard',type:'Otonomi Khusus',q:'Otonomi khusus diberikan kepada provinsi...',opts:['Semua provinsi','Aceh, Papua, dan Yogyakarta','Hanya Aceh','Aceh, Papua, dan DKI Jakarta'],answer:1,exp:'Otonomi khusus: Aceh, Papua, Papua Barat, dan keistimewaan Yogyakarta.'},
+{cat:'twk',diff:'hard',type:'Mahkamah Konstitusi',q:'Putusan MK bersifat...',opts:['Final dan mengikat','Bisa dibanding ke MA','Hanya rekomendasi','Bisa diubah DPR'],answer:0,exp:'Putusan MK bersifat final dan mengikat (final and binding).'},
+{cat:'twk',diff:'hard',type:'Amandemen',q:'Pasal yang tidak dapat diamandemen adalah...',opts:['Bentuk NKRI','Hak asasi manusia','Pemilihan presiden','Kekuasaan MPR'],answer:0,exp:'Bentuk NKRI tidak dapat diubah (Pasal 37 ayat 5 UUD 1945).'},
+{cat:'twk',diff:'hard',type:'Sejarah Diplomasi',q:'Indonesia keluar dari PBB pada tahun...',opts:['1960','1965','1970','1975'],answer:1,exp:'Indonesia keluar dari PBB pada 1965 dan kembali pada 1966.'},
+{cat:'twk',diff:'hard',type:'Hukum Laut',q:'Batas laut teritorial Indonesia adalah...',opts:['3 mil','12 mil','200 mil','24 mil'],answer:1,exp:'Batas laut teritorial Indonesia 12 mil laut (UNCLOS 1982).'},
+{cat:'twk',diff:'hard',type:'Sistem Peradilan',q:'Mahkamah Agung memiliki hak menguji...',opts:['UU terhadap UUD','Peraturan di bawah UU terhadap UU','Perda terhadap Perpres','UU terhadap Tap MPR'],answer:1,exp:'MA berwenang menguji peraturan perundangan di bawah UU terhadap UU.'},
+{cat:'twk',diff:'hard',type:'Dwi Fungsi ABRI',q:'Penghapusan dwifungsi ABRI terjadi pada era...',opts:['Orde Lama','Orde Baru','Reformasi','Demokrasi Terpimpin'],answer:2,exp:'Dwifungsi ABRI dihapuskan pada era Reformasi.'},
+{cat:'twk',diff:'hard',type:'Piagam Jakarta',q:'Perubahan dalam Piagam Jakarta menjadi Pembukaan UUD 1945 adalah...',opts:['Penghapusan seluruh isi','Perubahan sila pertama','Penambahan sila kelima','Penghapusan kata merdeka'],answer:1,exp:'Perubahan utama: sila pertama Ketuhanan dengan kewajiban syariat Islam menjadi Ketuhanan Yang Maha Esa.'},
+{cat:'twk',diff:'hard',type:'Desentralisasi',q:'Desentralisasi adalah...',opts:['Pemusatan kekuasaan','Penyerahan urusan pemerintahan kepada daerah otonom','Pemberian tugas dari pusat ke daerah','Pengawasan daerah oleh pusat'],answer:1,exp:'Desentralisasi = penyerahan urusan pemerintahan kepada daerah otonom.'},
+{cat:'twk',diff:'hard',type:'Sistem Pemerintahan',q:'Mosi tidak percaya dalam sistem presidensial Indonesia...',opts:['Dapat menjatuhkan presiden','Tidak dikenal','Hanya berlaku di DPRD','Hanya untuk menteri'],answer:1,exp:'Dalam sistem presidensial, mosi tidak percaya tidak dikenal.'},
+{cat:'twk',diff:'hard',type:'Sejarah',q:'Supersemar diberikan pada tanggal...',opts:['10 Maret 1966','11 Maret 1966','12 Maret 1966','1 Maret 1966'],answer:1,exp:'Supersemar dikeluarkan pada 11 Maret 1966.'},
+{cat:'twk',diff:'hard',type:'Teori Kedaulatan',q:'Kedaulatan keluar negara Indonesia tercermin dalam...',opts:['Hubungan dengan PBB','Pengakuan kemerdekaan oleh negara lain','Adanya TNI','Pancasila'],answer:1,exp:'Kedaulatan ke luar tercermin dari pengakuan kemerdekaan oleh negara lain.'},
+{cat:'twk',diff:'hard',type:'HAM',q:'Non-derogable rights adalah...',opts:['Hak yang bisa dibatasi','Hak yang tidak bisa dikurangi dalam keadaan apapun','Hak ekonomi','Hak politik'],answer:1,exp:'Non-derogable rights: hak yang tidak dapat dikurangi dalam keadaan darurat sekalipun.'},
+{cat:'twk',diff:'hard',type:'Pancasila',q:'Pancasila sebagai paradigma pembangunan berarti...',opts:['Pembangunan tanpa arah','Pembangunan berdasarkan nilai-nilai Pancasila','Pembangunan ala Barat','Pembangunan sekuler'],answer:1,exp:'Paradigma pembangunan berlandaskan Pancasila.'},
+{cat:'twk',diff:'hard',type:'Kewarganegaraan',q:'Apatride adalah...',opts:['Memiliki dua kewarganegaraan','Tidak memiliki kewarganegaraan','Warga negara asing','Penduduk tetap'],answer:1,exp:'Apatride = tidak memiliki kewarganegaraan sama sekali.'},
+{cat:'twk',diff:'hard',type:'Otonomi Daerah',q:'Dana perimbangan terdiri dari...',opts:['Dana dekonsentrasi','DAU, DAK, DBH','Dana hibah','Dana pinjaman'],answer:1,exp:'Dana perimbangan terdiri dari DAU, DAK, dan DBH.'},
+{cat:'twk',diff:'hard',type:'Sejarah',q:'Agresi Militer Belanda II terjadi pada...',opts:['1945','1946','1947','1948'],answer:3,exp:'Agresi Militer Belanda II terjadi pada 19 Desember 1948.'}
+];
+
+// ===================== CORE LOGIC =====================
+let mode=null,questions=[],current=0,answers={},diffFilter='all',playerName='';
+
+function shuffleArray(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function getPool(m,d){
+  return QUESTIONS.filter(q=>(m==='all'||q.cat===m)&&(d==='all'||q.diff===d));
+}
+
+function buildSessionQuestions(pool){
+  const shuffledPool=shuffleArray(pool);
+  return shuffledPool.map(q=>{
+    const order=shuffleArray([0,1,2,3]);
+    const opts=order.map(i=>q.opts[i]);
+    const answer=order.indexOf(q.answer);
+    return Object.assign({},q,{opts,answer});
+  });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function selectMode(el){
+  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  mode=el.dataset.mode;
+  updateStartButton();
+}
+
+function selectDiff(el){
+  document.querySelectorAll('.diff-pill').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  diffFilter=el.dataset.diff;
+  updateModeCounts();
+  updateStartButton();
+}
+
+function updateModeCounts(){
+  document.querySelectorAll('.mode-card').forEach(card=>{
+    const m=card.dataset.mode;
+    const cnt=getPool(m,diffFilter).length;
+    const badge=card.querySelector('.mode-count');
+    if(badge)badge.textContent=cnt+' soal';
+  });
+}
+
+function updateStartButton(){
+  const btn=document.getElementById('btnStart');
+  const countEl=document.getElementById('diffCount');
+  if(!mode){
+    btn.disabled=true;
+    btn.textContent='Pilih kategori dulu';
+    countEl.textContent='Pilih kategori untuk melihat jumlah soal yang tersedia.';
+    return;
+  }
+  const cnt=getPool(mode,diffFilter).length;
+  if(cnt===0){
+    btn.disabled=true;
+    btn.textContent='Tidak ada soal';
+    countEl.textContent='Belum ada soal untuk kombinasi ini.';
+  }else{
+    btn.disabled=false;
+    btn.textContent=`Mulai Latihan (${cnt} soal) →`;
+    countEl.textContent=`${cnt} soal tersedia. Urutan soal & opsi diacak setiap sesi.`;
+  }
+}
+
+function startQuiz(){
+  if(!mode)return;
+  const inp=document.getElementById('nameInput');
+  playerName=inp.value.trim();
+  const pool=getPool(mode,diffFilter);
+  questions=buildSessionQuestions(pool);
+  current=0;answers={};
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('quizScreen').style.display='block';
+  document.getElementById('resultsScreen').style.display='none';
+  renderQuestion();renderDots();
+}
+
+function renderQuestion(){
+  const q=questions[current];
+  const total=questions.length;
+  const done=Object.keys(answers).length;
+  document.getElementById('headerInfo').textContent=`${done}/${total} dijawab`;
+  document.getElementById('progLabel').textContent=`Soal ${current+1} dari ${total}`;
+  document.getElementById('progStats').textContent=`${done} dijawab`;
+  document.getElementById('progFill').style.width=`${(done/total)*100}%`;
+  const catEl=document.getElementById('catTab');
+  catEl.className='cat-tab '+q.cat;
+  catEl.textContent=q.cat.toUpperCase();
+  document.getElementById('diffBadgeQuiz').className='diff-badge '+q.diff;
+  document.getElementById('diffBadgeQuiz').textContent=q.diff==='amatir'?'🟢 Amatir':q.diff==='menengah'?'🟡 Menengah':'🔴 Hard';
+  document.getElementById('subTag').textContent=q.type;
+  document.getElementById('qNumber').textContent=`Soal ${current+1}`;
+  document.getElementById('qText').textContent=q.q;
+  const isAns=answers[current]!==undefined;
+  const userAns=answers[current];
+  const letters=['A','B','C','D'];
+  document.getElementById('optionsArea').innerHTML=q.opts.map((o,i)=>{
+    let cls='opt-btn';
+    if(isAns){if(i===q.answer)cls+=' correct';else if(i===userAns)cls+=' wrong';}
+    return `<button class="${cls}" onclick="answer(${i})" ${isAns?'disabled':''}><span class="opt-letter">${letters[i]}</span>${o}</button>`;
+  }).join('');
+  document.getElementById('qCounter').textContent=`${current+1} / ${total}`;
+  document.getElementById('btnPrev').disabled=current===0;
+  const btnNext=document.getElementById('btnNext');
+  if(current===total-1){
+    btnNext.textContent='Lihat Hasil →';
+    btnNext.className='btn-nav primary';
+    btnNext.onclick=()=>{if(Object.keys(answers).length===total)showResults();else alert('Jawab semua soal terlebih dahulu!');};
+  }else{
+    btnNext.textContent='Selanjutnya →';
+    btnNext.onclick=nextQ;
+  }
+  renderDots();
+}
+
+function answer(i){if(answers[current]!==undefined)return;answers[current]=i;renderQuestion();}
+function nextQ(){if(current<questions.length-1){current++;renderQuestion();}}
+function prevQ(){if(current>0){current--;renderQuestion();}}
+
+function renderDots(){
+  document.getElementById('dotNav').innerHTML=questions.map((_,i)=>{
+    let cls='dot';
+    if(i===current)cls+=' current';
+    else if(answers[i]!==undefined)cls+=' answered';
+    return `<button class="${cls}" onclick="goTo(${i})">${i+1}</button>`;
+  }).join('');
+}
+
+function goTo(i){current=i;renderQuestion();}
+
+function showResults(){
+  document.getElementById('quizScreen').style.display='none';
+  document.getElementById('resultsScreen').style.display='block';
+  document.getElementById('headerInfo').textContent='Hasil Tes';
+  const total=questions.length;
+  const correct=questions.filter((_,i)=>answers[i]===questions[i].answer).length;
+  const pct=Math.round((correct/total)*100);
+  const msgs=['💪 Jangan menyerah! Pelajari pembahasannya dan coba lagi.','📚 Cukup baik, tapi perlu latihan lebih banyak lagi.','👍 Bagus! Perkuat bagian yang masih kurang.','🏆 Luar biasa! Kamu siap menghadapi tes sesungguhnya.'];
+  const mi=pct>=85?3:pct>=70?2:pct>=50?1:0;
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('resOut').textContent=`${correct} dari ${total} soal benar`;
+  document.getElementById('resMsg').textContent=msgs[mi];
+  const cats=['tkp','tiu','twk'];
+  const catNames={tkp:'TKP',tiu:'TIU',twk:'TWK'};
+  let bd='';
+  cats.forEach(cat=>{
+    const cqs=questions.map((q,i)=>({q,i})).filter(({q})=>q.cat===cat);
+    if(!cqs.length)return;
+    const cc=cqs.filter(({i})=>answers[i]===questions[i].answer).length;
+    bd+=`<div class="score-cell ${cat}"><div class="score-cell-val">${cc}/${cqs.length}</div><div class="score-cell-label">${catNames[cat]}</div></div>`;
+  });
+  document.getElementById('scoreBreakdown').innerHTML=bd;
+  const letters=['A','B','C','D'];
+  let rv='';
+  questions.forEach((q,i)=>{
+    const ic=answers[i]===q.answer;
+    const sl=ic?'Benar':'Salah';
+    const sb=ic?'correct-badge':'wrong-badge';
+    const optsH=q.opts.map((o,j)=>{
+      let cls=j===q.answer?'review-opt correct':(j===answers[i]&&j!==q.answer?'review-opt wrong':'review-opt neutral');
+      return `<div class="${cls}"><span class="review-opt-letter">${letters[j]}.</span><span>${o}</span></div>`;
+    }).join('');
+    const ya=answers[i]!==undefined?`Jawabanmu: <strong>${letters[answers[i]]}. ${q.opts[answers[i]]}</strong>`:'Tidak dijawab';
+    const ca=`Jawaban benar: <strong>${letters[q.answer]}. ${q.opts[q.answer]}</strong>`;
+    rv+=`<div class="review-card"><div class="review-header"><span class="review-num">Soal ${i+1}</span><span class="badge ${q.cat}">${q.cat.toUpperCase()}</span><span class="badge" style="background:#f1f0f9;color:var(--ink-soft);">${q.type}</span><span class="badge ${sb}">${sl}</span></div><p class="review-q">${q.q}</p><div class="review-opts">${optsH}</div><div class="review-exp"><div style="margin-bottom:6px;font-size:12px;color:var(--ink-muted);">${ya} &nbsp;·&nbsp; ${ca}</div><strong>Pembahasan:</strong> ${q.exp}</div></div>`;
+  });
+  document.getElementById('reviewArea').innerHTML=rv;
+  document.getElementById('resRankNote').innerHTML='⏳ Menyimpan skor ke leaderboard global...';
+  saveScoreToLeaderboard(correct,total,pct);
+  window.scrollTo(0,0);
+}
+
+function restartQuiz(){
+  const pool=getPool(mode,diffFilter);
+  questions=buildSessionQuestions(pool);
+  current=0;answers={};
+  document.getElementById('resultsScreen').style.display='none';
+  document.getElementById('quizScreen').style.display='block';
+  document.getElementById('headerInfo').textContent=`0/${questions.length} dijawab`;
+  renderQuestion();renderDots();window.scrollTo(0,0);
+}
+
+function backHome(){
+  document.getElementById('resultsScreen').style.display='none';
+  document.getElementById('leaderboardScreen').style.display='none';
+  document.getElementById('homeScreen').style.display='block';
+  document.getElementById('headerInfo').textContent='TKP · TIU · TWK';
+  mode=null;
+  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('btnStart').disabled=true;
+  document.getElementById('btnStart').textContent='Pilih kategori dulu';
+  window.scrollTo(0,0);
+}
+
+// ===================== JSONBin.io LEADERBOARD =====================
+async function loadLeaderboardData(){
+  try{
+    const res=await fetch(JSONBIN_URL+'/latest',{
+      headers:{'X-Access-Key':JSONBIN_ACCESS_KEY}
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    return data.record||[];
+  }catch(e){
+    console.error('Gagal membaca leaderboard:',e);
+    return [];
+  }
+}
+
+async function saveLeaderboardData(list){
+  try{
+    const res=await fetch(JSONBIN_URL,{
+      method:'PUT',
+      headers:{
+        'Content-Type':'application/json',
+        'X-Master-Key':JSONBIN_MASTER_KEY,
+        'X-Bin-Versioning':'false'
+      },
+      body:JSON.stringify(list)
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return true;
+  }catch(e){
+    console.error('Gagal menyimpan leaderboard:',e);
+    return false;
+  }
+}
+
+async function saveScoreToLeaderboard(correct,total,pct){
+  if(!playerName||playerName.trim()===''){
+    document.getElementById('resRankNote').innerHTML='⚠️ Isi nama dulu di beranda sebelum main agar skor tersimpan ke leaderboard.';
+    return;
+  }
+  const entry={
+    id:'a_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),
+    name:playerName.slice(0,24),
+    mode,pct,correct,total,ts:Date.now()
+  };
+  try{
+    let list=await loadLeaderboardData();
+    list.push(entry);
+    list.sort((a,b)=>b.pct-a.pct||b.correct-a.correct||a.ts-b.ts);
+    if(list.length>LB_CAP)list=list.slice(0,LB_CAP);
+    const ok=await saveLeaderboardData(list);
+    if(ok){
+      const filtered=list.filter(e=>e.mode===mode);
+      const idx=filtered.findIndex(e=>e.id===entry.id);
+      const rank=idx+1;
+      const medals=['🥇','🥈','🥉'];
+      if(rank>=1&&rank<=3){
+        document.getElementById('resRankNote').innerHTML=`${medals[rank-1]} Peringkat <strong>#${rank}</strong> di leaderboard global kategori ini!`;
+      }else{
+        document.getElementById('resRankNote').innerHTML=`Peringkat <strong>#${rank}</strong> dari ${filtered.length} peserta di leaderboard global.`;
+      }
+    }else{
+      document.getElementById('resRankNote').innerHTML='⚠️ Gagal menyimpan ke leaderboard. Coba lagi nanti.';
+    }
+  }catch(e){
+    document.getElementById('resRankNote').innerHTML='⚠️ Leaderboard sedang tidak tersedia.';
+  }
+}
+
+function openLeaderboard(filterMode){
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('quizScreen').style.display='none';
+  document.getElementById('resultsScreen').style.display='none';
+  document.getElementById('leaderboardScreen').style.display='block';
+  document.getElementById('headerInfo').textContent='🏆 Peringkat Global';
+  renderLbTabs(filterMode||'all');
+  loadAndRenderLeaderboard(filterMode||'all');
+  window.scrollTo(0,0);
+}
+
+function renderLbTabs(filterMode){
+  const tabs=[['all','📚 Semua'],['tkp','🤝 TKP'],['tiu','🧠 TIU'],['twk','🇮🇩 TWK']];
+  document.getElementById('lbTabs').innerHTML=tabs.map(([m,label])=>
+    `<button class="lb-tab ${filterMode===m?'active':''}" onclick="switchLbTab('${m}')">${label}</button>`
+  ).join('');
+}
+
+let currentLbFilter='all';
+function switchLbTab(m){
+  currentLbFilter=m;
+  renderLbTabs(m);
+  loadAndRenderLeaderboard(m);
+}
+
+async function loadAndRenderLeaderboard(filterMode){
+  const listArea=document.getElementById('lbListArea');
+  listArea.innerHTML='<div class="lb-loading">Memuat leaderboard global...</div>';
+  document.getElementById('lbYouCard').innerHTML='';
+  const list=await loadLeaderboardData();
+  const filtered=list.filter(e=>e.mode===filterMode);
+  if(!filtered.length){
+    listArea.innerHTML='<div class="lb-empty">Belum ada peserta di kategori ini.<br>Jadilah yang pertama! 🚀</div>';
+    return;
+  }
+  const top=filtered.slice(0,50);
+  const medals=['🥇','🥈','🥉'];
+  const nowName=playerName||document.getElementById('nameInput').value.trim();
+  listArea.innerHTML='<div class="lb-list">'+top.map((e,i)=>{
+    const isYou=e.name===nowName&&Math.abs(Date.now()-e.ts)<86400000;
+    const cls='lb-row'+(isYou?' you':'')+(i===0?' top1':'');
+    const rankHtml=i<3?`<span class="lb-rank medal">${medals[i]}</span>`:`<span class="lb-rank">${i+1}</span>`;
+    const dateStr=new Date(e.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+    return `<div class="${cls}"><div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;">${rankHtml}<span class="lb-name">${escapeHtml(e.name)}</span>${isYou?'<span class="lb-name-you-tag">KAMU</span>':''}</div><span class="lb-meta">${e.correct}/${e.total} · ${dateStr}</span><span class="lb-score">${e.pct}%</span></div>`;
+  }).join('')+'</div>';
+}
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('quizScreen').style.display==='none')return;
+  if(e.key==='ArrowRight')nextQ();
+  if(e.key==='ArrowLeft')prevQ();
+  const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+  const k=e.key.toLowerCase();
+  if(map[k]!==undefined&&answers[current]===undefined)answer(map[k]);
+});
+</script>
+</body>
+</html>
