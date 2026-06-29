@@ -280,10 +280,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--page);color:var
   <div class="hero" style="padding:1.5rem 0 1.5rem;">
     <p class="hero-eyebrow">Papan Peringkat Global</p>
     <h1 class="hero-title" style="font-size:38px;">🏆 Leaderboard <em>SKD</em></h1>
-    <p class="hero-sub">Skor diurutkan dari persentase jawaban benar tertinggi. Semua pemain melihat leaderboard yang sama.</p>
+    <p class="hero-sub">Skor diurutkan dari persentase jawaban benar tertinggi. Filter berdasarkan kategori & tingkat kesulitan.</p>
   </div>
   <div class="diff-section-label">Kategori</div>
   <div class="lb-tabs" id="lbTabs"></div>
+  <div class="diff-section-label" style="margin-top:12px;">Tingkat Kesulitan</div>
+  <div class="lb-tabs" id="lbDiffTabs"></div>
   <div id="lbYouCard"></div>
   <div id="lbListArea"><div class="lb-loading">Memuat leaderboard...</div></div>
   <div class="results-actions" style="margin-top:2rem;">
@@ -807,7 +809,8 @@ async function saveScoreToLeaderboard(correct,total,pct){
   const entry={
     id:'a_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),
     name:playerName.slice(0,24),
-    mode,pct,correct,total,ts:Date.now()
+    mode,diff:diffFilter,  // ← TAMBAHKAN diff
+    pct,correct,total,ts:Date.now()
   };
   try{
     let list=await loadLeaderboardData();
@@ -816,14 +819,14 @@ async function saveScoreToLeaderboard(correct,total,pct){
     if(list.length>LB_CAP)list=list.slice(0,LB_CAP);
     const ok=await saveLeaderboardData(list);
     if(ok){
-      const filtered=list.filter(e=>e.mode===mode);
+      const filtered=list.filter(e=>e.mode===mode&&e.diff===diffFilter);  // ← FILTER diff juga
       const idx=filtered.findIndex(e=>e.id===entry.id);
       const rank=idx+1;
       const medals=['🥇','🥈','🥉'];
       if(rank>=1&&rank<=3){
-        document.getElementById('resRankNote').innerHTML=`${medals[rank-1]} Peringkat <strong>#${rank}</strong> di leaderboard global kategori ini!`;
+        document.getElementById('resRankNote').innerHTML=`${medals[rank-1]} Peringkat <strong>#${rank}</strong> di leaderboard global (${diffLabel(diffFilter)})!`;
       }else{
-        document.getElementById('resRankNote').innerHTML=`Peringkat <strong>#${rank}</strong> dari ${filtered.length} peserta di leaderboard global.`;
+        document.getElementById('resRankNote').innerHTML=`Peringkat <strong>#${rank}</strong> dari ${filtered.length} peserta di leaderboard global (${diffLabel(diffFilter)}).`;
       }
     }else{
       document.getElementById('resRankNote').innerHTML='⚠️ Gagal menyimpan ke leaderboard. Coba lagi nanti.';
@@ -833,22 +836,53 @@ async function saveScoreToLeaderboard(correct,total,pct){
   }
 }
 
-function openLeaderboard(filterMode){
+let currentLbMode='all';
+let currentLbDiff='all';
+
+function openLeaderboard(filterMode,filterDiff){
   document.getElementById('homeScreen').style.display='none';
   document.getElementById('quizScreen').style.display='none';
   document.getElementById('resultsScreen').style.display='none';
   document.getElementById('leaderboardScreen').style.display='block';
   document.getElementById('headerInfo').textContent='🏆 Peringkat Global';
-  renderLbTabs(filterMode||'all');
-  loadAndRenderLeaderboard(filterMode||'all');
+  currentLbMode=filterMode||mode||'all';
+  currentLbDiff=filterDiff||diffFilter||'all';
+  renderLbTabs();
+  loadAndRenderLeaderboard();
   window.scrollTo(0,0);
 }
 
-function renderLbTabs(filterMode){
-  const tabs=[['all','📚 Semua'],['tkp','🤝 TKP'],['tiu','🧠 TIU'],['twk','🇮🇩 TWK']];
-  document.getElementById('lbTabs').innerHTML=tabs.map(([m,label])=>
-    `<button class="lb-tab ${filterMode===m?'active':''}" onclick="switchLbTab('${m}')">${label}</button>`
+function renderLbTabs(){
+  const modeTabs=[['all','📚 Semua'],['tkp','🤝 TKP'],['tiu','🧠 TIU'],['twk','🇮🇩 TWK']];
+  document.getElementById('lbTabs').innerHTML=modeTabs.map(([m,label])=>
+    `<button class="lb-tab ${currentLbMode===m?'active':''}" onclick="switchLbMode('${m}')">${label}</button>`
   ).join('');
+
+  // Tambahkan row untuk tingkat kesulitan
+  const diffTabs=[['all','🔀 Semua Tingkat'],['amatir','🟢 Amatir'],['menengah','🟡 Menengah'],['hard','🔴 Hard']];
+  let diffRow=document.getElementById('lbDiffTabs');
+  if(!diffRow){
+    diffRow=document.createElement('div');
+    diffRow.id='lbDiffTabs';
+    diffRow.className='lb-tabs';
+    diffRow.style.marginTop='8px';
+    document.getElementById('lbTabs').after(diffRow);
+  }
+  diffRow.innerHTML=diffTabs.map(([d,label])=>
+    `<button class="lb-tab ${currentLbDiff===d?'active':''}" onclick="switchLbDiff('${d}')">${label}</button>`
+  ).join('');
+}
+
+function switchLbMode(m){
+  currentLbMode=m;
+  renderLbTabs();
+  loadAndRenderLeaderboard();
+}
+
+function switchLbDiff(d){
+  currentLbDiff=d;
+  renderLbTabs();
+  loadAndRenderLeaderboard();
 }
 
 let currentLbFilter='all';
@@ -858,14 +892,17 @@ function switchLbTab(m){
   loadAndRenderLeaderboard(m);
 }
 
-async function loadAndRenderLeaderboard(filterMode){
+async function loadAndRenderLeaderboard(){
   const listArea=document.getElementById('lbListArea');
   listArea.innerHTML='<div class="lb-loading">Memuat leaderboard global...</div>';
   document.getElementById('lbYouCard').innerHTML='';
   const list=await loadLeaderboardData();
-  const filtered=list.filter(e=>e.mode===filterMode);
+  const filtered=list.filter(e=>
+    (currentLbMode==='all'||e.mode===currentLbMode)&&
+    (currentLbDiff==='all'||e.diff===currentLbDiff)
+  );
   if(!filtered.length){
-    listArea.innerHTML='<div class="lb-empty">Belum ada peserta di kategori ini.<br>Jadilah yang pertama! 🚀</div>';
+    listArea.innerHTML='<div class="lb-empty">Belum ada peserta di kombinasi ini.<br>Jadilah yang pertama! 🚀</div>';
     return;
   }
   const top=filtered.slice(0,50);
@@ -876,7 +913,8 @@ async function loadAndRenderLeaderboard(filterMode){
     const cls='lb-row'+(isYou?' you':'')+(i===0?' top1':'');
     const rankHtml=i<3?`<span class="lb-rank medal">${medals[i]}</span>`:`<span class="lb-rank">${i+1}</span>`;
     const dateStr=new Date(e.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
-    return `<div class="${cls}"><div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;">${rankHtml}<span class="lb-name">${escapeHtml(e.name)}</span>${isYou?'<span class="lb-name-you-tag">KAMU</span>':''}</div><span class="lb-meta">${e.correct}/${e.total} · ${dateStr}</span><span class="lb-score">${e.pct}%</span></div>`;
+    const diffLabelText=e.diff==='amatir'?'🟢':e.diff==='menengah'?'🟡':e.diff==='hard'?'🔴':'⚪';
+    return `<div class="${cls}"><div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;">${rankHtml}<span class="lb-name">${escapeHtml(e.name)} <span style="font-size:11px;">${diffLabelText}</span></span>${isYou?'<span class="lb-name-you-tag">KAMU</span>':''}</div><span class="lb-meta">${e.correct}/${e.total} · ${dateStr}</span><span class="lb-score">${e.pct}%</span></div>`;
   }).join('')+'</div>';
 }
 
